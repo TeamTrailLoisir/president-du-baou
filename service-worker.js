@@ -1,4 +1,4 @@
-const CACHE_NAME = "president-baou-v1";
+const CACHE_NAME = "president-baou-v3";
 
 const FILES_TO_CACHE = [
   "./",
@@ -34,6 +34,12 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
 
   if (event.request.method !== "GET") {
+    return;
+  }
+
+  // On ne met en cache que les fichiers de l'appli
+  // (pas les photos ni les données Supabase).
+  if (new URL(event.request.url).origin !== self.location.origin) {
     return;
   }
 

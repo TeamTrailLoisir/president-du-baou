@@ -3,10 +3,7 @@
 
 <head>
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
 
 <title>Le Président du Baou</title>
@@ -16,41 +13,84 @@ content="width=device-width, initial-scale=1.0">
 =========================== -->
 
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icone-coq.png">
+<link rel="apple-touch-icon" href="icone-coq.png">
 
-<link rel="icon"
-type="image/png"
-href="icone-coq.png">
-
-<link rel="apple-touch-icon"
-href="icone-coq.png">
-
-<meta name="application-name"
-content="Président du Baou">
-
-<meta name="mobile-web-app-capable"
-content="yes">
-
-<meta name="apple-mobile-web-app-capable"
-content="yes">
-
-<meta name="apple-mobile-web-app-status-bar-style"
-content="black-translucent">
-
-<meta name="apple-mobile-web-app-title"
-content="Président du Baou">
+<meta name="application-name" content="Président du Baou">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Président du Baou">
 
 
 <style>
 
+/* ===========================
+   BASE
+=========================== */
+
+:root {
+  --rouge: #e1171e;
+  --rouge-fonce: #b80f15;
+  --rouge-pale: #fff1f1;
+  --encre: #141414;
+  --gris: #6b6b6b;
+  --gris-clair: #9a9a9a;
+  --fond: #f4f2ef;
+  --carte: #ffffff;
+  --trait: rgba(0,0,0,.07);
+  --rayon: 22px;
+  --ombre: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+}
+
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: #0d0d0f;
 }
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f3f3f3;
-  color: #171717;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: transparent;
+  color: var(--encre);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Photo du Baou en grand, fixe derrière toute l'appli.
+   (Un calque fixe plutôt que background-attachment: fixed,
+   qui ne fonctionne pas sur iPhone.) */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.72) 100%),
+    url("baou-header.jpg.jpg") center 45% / cover no-repeat,
+    #0d0d0f;
+}
+
+/* Téléphone en portrait : on remonte la photo pour que la falaise
+   et les frontales apparaissent derrière le titre, pas le ciel */
+
+@media (orientation: portrait) {
+  body::before {
+    top: -24vh;
+  }
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 
@@ -60,45 +100,49 @@ body {
 
 .header {
   position: relative;
-  min-height: 280px;
-
-  background:
-    linear-gradient(
-      rgba(0,0,0,.15),
-      rgba(0,0,0,.60)
-    ),
-    url("baou-header.jpg.jpg")
-    center center / cover no-repeat;
+  padding: calc(18px + env(safe-area-inset-top)) 20px 22px;
 
   color: white;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   text-align: center;
-
-  padding: 30px 20px;
 }
 
 .header-content {
-  text-shadow:
-    0 3px 10px rgba(0,0,0,.8);
+  text-shadow: 0 2px 14px rgba(0,0,0,.6);
 }
 
 .crown {
-  font-size: 52px;
+  font-size: 26px;
+  line-height: 1;
 }
 
 .header h1 {
-  margin: 8px 0 4px;
-  font-size: 34px;
+  margin: 4px 0 8px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -.5px;
   text-transform: uppercase;
+  line-height: 1.05;
 }
 
 .header p {
+  display: inline-block;
   margin: 0;
-  font-size: 17px;
+  padding: 5px 12px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  text-shadow: none;
+
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 
@@ -107,24 +151,35 @@ body {
 =========================== */
 
 .container {
-  max-width: 700px;
-  margin: auto;
-  padding: 18px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px calc(112px + env(safe-area-inset-bottom));
+  position: relative;
 }
 
 .card {
-  background: white;
-  border-radius: 18px;
+  background: var(--carte);
+  border-radius: var(--rayon);
   padding: 22px;
-  margin-bottom: 18px;
-
-  box-shadow:
-    0 4px 18px rgba(0,0,0,.08);
+  margin-bottom: 14px;
+  box-shadow: var(--ombre);
+  border: 1px solid var(--trait);
 }
 
 h2 {
-  margin: 0 0 18px;
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.dark h2 {
+  color: rgba(255,255,255,.65);
 }
 
 
@@ -132,15 +187,39 @@ h2 {
    PARTICIPANT
 =========================== */
 
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--gris);
+  border-bottom: 2px solid var(--gris);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
 select {
   width: 100%;
-  padding: 15px;
-
-  border-radius: 11px;
-  border: 1px solid #ccc;
-
+  padding: 16px 44px 16px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--trait);
+  background: #f7f6f4;
   font-size: 17px;
-  background: white;
+  font-weight: 600;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  transition: border-color .15s;
+}
+
+select:focus {
+  border-color: var(--rouge);
 }
 
 
@@ -150,29 +229,46 @@ select {
 
 .stats {
   display: grid;
-  grid-template-columns:
-    repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 
 .stat {
-  background: #f5f5f5;
-  border-radius: 12px;
-  padding: 18px 5px;
+  background: #f7f6f4;
+  border-radius: 16px;
+  padding: 18px 6px 16px;
   text-align: center;
 }
 
 .stat-number {
-  font-size: 31px;
-  font-weight: 800;
-  color: #df171d;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--rouge);
+  letter-spacing: -1px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
   font-size: 11px;
-  font-weight: bold;
-  margin-top: 6px;
+  font-weight: 700;
+  margin-top: 8px;
+  color: var(--gris);
   text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+
+/* ===========================
+   CARTES SOMBRES
+=========================== */
+
+.dark {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(225,23,30,.35) 0%, rgba(225,23,30,0) 60%),
+    #141414;
+  color: white;
+  border: none;
 }
 
 
@@ -181,34 +277,41 @@ select {
 =========================== */
 
 .target {
-  background: #111;
-  color: white;
   text-align: center;
 }
 
 .target-title {
-  opacity: .7;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: rgba(255,255,255,.6);
 }
 
 .target-name {
-  color: #ed171d;
-  font-size: 27px;
-  font-weight: 800;
-  margin: 12px 0 5px;
+  color: white;
+  font-size: 28px;
+  font-weight: 900;
+  margin: 12px 0 4px;
+  letter-spacing: -.3px;
 }
 
 .target-score {
-  opacity: .8;
+  color: rgba(255,255,255,.65);
   font-size: 14px;
 }
 
 .target-gap {
-  font-size: 18px;
-  font-weight: bold;
-  margin-top: 14px;
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--rouge);
+}
+
+.target-gap:empty {
+  display: none;
 }
 
 
@@ -216,27 +319,232 @@ select {
    ROI SEMAINE
 =========================== */
 
-.king-week {
-  text-align: center;
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-.king-week-name {
-  font-size: 27px;
+/* Contour doré qui tourne */
+.king-week {
+  --or: #f5c542;
+  --or-clair: #fff3c4;
+  --or-fonce: #b8860b;
+
+  position: relative;
+  margin-bottom: 14px;
+  padding: 2px;
+  border-radius: calc(var(--rayon) + 2px);
+
+  background:
+    conic-gradient(
+      from var(--angle),
+      var(--or-fonce), var(--or), var(--or-clair), var(--or),
+      var(--or-fonce), #3a2a05, var(--or-fonce)
+    );
+
+  box-shadow:
+    0 0 0 1px rgba(245,197,66,.15),
+    0 12px 40px rgba(245,197,66,.28);
+
+  animation:
+    tourner 5s linear infinite,
+    pulsation 2.6s ease-in-out infinite;
+}
+
+.king-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  padding: 20px 18px 18px;
+  text-align: center;
+  color: white;
+
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(245,197,66,.22) 0%, rgba(245,197,66,0) 70%),
+    #0f0f0f;
+}
+
+/* Rayons lumineux derrière la couronne */
+.king-rays {
+  position: absolute;
+  left: 50%;
+  top: 46px;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  pointer-events: none;
+
+  background:
+    repeating-conic-gradient(
+      rgba(245,197,66,.13) 0deg 6deg,
+      transparent 6deg 18deg
+    );
+
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+
+  animation: rayons 24s linear infinite;
+}
+
+/* Petites étincelles */
+.etincelle {
+  position: absolute;
+  color: var(--or-clair);
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  animation: scintiller 2.4s ease-in-out infinite;
+}
+
+.etincelle:nth-of-type(1) { top: 22px;  left: 16%;  animation-delay: 0s; }
+.etincelle:nth-of-type(2) { top: 70px;  right: 14%; animation-delay: .8s; font-size: 18px; }
+.etincelle:nth-of-type(3) { top: 128px; left: 10%;  animation-delay: 1.5s; font-size: 11px; }
+.etincelle:nth-of-type(4) { top: 30px;  right: 26%; animation-delay: 1.1s; font-size: 10px; }
+.etincelle:nth-of-type(5) { bottom: 28px; right: 9%; animation-delay: .4s; }
+
+.king-crown {
+  position: relative;
+  font-size: 46px;
+  line-height: 1;
+  filter: drop-shadow(0 0 18px rgba(245,197,66,.75));
+  animation: flotter 3s ease-in-out infinite;
+}
+
+.king-title {
+  position: relative;
+  margin-top: 12px;
+  font-size: 12px;
   font-weight: 800;
-  margin-top: 10px;
+  letter-spacing: 2.4px;
+  color: var(--or);
+}
+
+/* Nom du roi avec reflet qui passe */
+.king-week-name {
+  position: relative;
+  margin: 8px 0 12px;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -.5px;
+  line-height: 1.1;
+  text-transform: uppercase;
+
+  background:
+    linear-gradient(
+      100deg,
+      var(--or-fonce) 0%, var(--or) 30%, #ffffff 48%,
+      var(--or-clair) 52%, var(--or) 70%, var(--or-fonce) 100%
+    );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 2px 12px rgba(245,197,66,.35));
+  animation: reflet 3.2s ease-in-out infinite;
+}
+
+.king-score {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(245,197,66,.10);
+  border: 1px solid rgba(245,197,66,.35);
 }
 
 .king-week-score {
-  color: #df171d;
-  font-size: 38px;
-  font-weight: 800;
-  margin: 5px 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--or);
+  font-variant-numeric: tabular-nums;
 }
 
 .king-week-label {
-  color: #777;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 700;
+  letter-spacing: .6px;
+  color: rgba(255,255,255,.7);
+}
+
+.king-moi {
+  position: relative;
+  display: none;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--or-clair);
+}
+
+.king-week.moi .king-moi {
+  display: block;
+}
+
+/* Trône libre : on calme le jeu */
+.king-week.libre {
+  animation: none;
+  background: #2a2a2a;
+  box-shadow: var(--ombre);
+}
+
+.king-week.libre .king-rays,
+.king-week.libre .etincelle,
+.king-week.libre .king-score {
+  display: none;
+}
+
+.king-week.libre .king-crown {
+  animation: none;
+  filter: grayscale(1) opacity(.5);
+}
+
+.king-week.libre .king-week-name {
+  animation: none;
+  background: none;
+  -webkit-text-fill-color: rgba(255,255,255,.75);
+  filter: none;
+  text-transform: none;
+  font-size: 24px;
+}
+
+@keyframes tourner {
+  to { --angle: 360deg; }
+}
+
+@keyframes pulsation {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(245,197,66,.15), 0 12px 40px rgba(245,197,66,.22); }
+  50%      { box-shadow: 0 0 0 1px rgba(245,197,66,.35), 0 12px 56px rgba(245,197,66,.45); }
+}
+
+@keyframes rayons {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes flotter {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-6px) rotate(4deg); }
+}
+
+@keyframes reflet {
+  0%   { background-position: 100% 0; }
+  60%, 100% { background-position: 0% 0; }
+}
+
+@keyframes scintiller {
+  0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+
+/* Personnes sensibles aux animations */
+@media (prefers-reduced-motion: reduce) {
+  .king-week, .king-rays, .king-crown, .king-week-name, .etincelle {
+    animation: none;
+  }
+  .etincelle { opacity: .6; }
 }
 
 
@@ -244,51 +552,228 @@ select {
    CETTE SEMAINE
 =========================== */
 
+.week h2 {
+  justify-content: center;
+}
+
 .week-number {
-  color: #df171d;
-  font-size: 46px;
-  font-weight: 800;
+  color: var(--rouge);
+  font-size: 56px;
+  font-weight: 900;
   text-align: center;
+  line-height: 1;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
 }
 
 .week-label {
   text-align: center;
-  font-size: 13px;
-  font-weight: bold;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gris-clair);
+  margin-top: 8px;
+  letter-spacing: .4px;
 }
 
 
 /* ===========================
-   COMPTEUR
+   SAISIE
 =========================== */
+
+.saisie h2 {
+  color: var(--encre);
+  font-size: 19px;
+  letter-spacing: -.2px;
+  text-transform: none;
+}
 
 .counter {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 28px;
-  margin: 24px 0;
+  margin: 0 0 16px;
 }
 
 .counter button {
-  width: 58px;
-  height: 58px;
-
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   border: none;
-
-  background: #202020;
+  background: var(--encre);
   color: white;
+  font-size: 30px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: transform .1s;
+}
 
-  font-size: 31px;
-  cursor: pointer;
+.counter button:active {
+  transform: scale(.92);
 }
 
 #nombre {
-  font-size: 43px;
-  font-weight: bold;
-  min-width: 50px;
+  font-size: 48px;
+  font-weight: 900;
+  min-width: 70px;
   text-align: center;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.champ-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gris);
+  margin: 0 0 8px;
+}
+
+.champ-label span {
+  font-weight: 500;
+  color: var(--gris-clair);
+}
+
+/* Photo */
+
+.photo-zone {
+  margin-bottom: 12px;
+}
+
+/* Trois boutons : Photo / Vidéo / Galerie */
+
+.media-choix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.media-bouton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 6px 10px;
+  border: 2px dashed rgba(0,0,0,.14);
+  border-radius: 16px;
+  background: #faf9f7;
+  color: var(--gris);
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+
+.media-bouton:active {
+  border-color: var(--rouge);
+  background: var(--rouge-pale);
+  color: var(--rouge);
+}
+
+.media-bouton svg {
+  width: 26px;
+  height: 26px;
+}
+
+.media-aide {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--gris-clair);
+  text-align: center;
+}
+
+.media-input,
+[hidden] {
+  display: none !important;
+}
+
+.photo-apercu {
+  position: relative;
+  display: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.photo-apercu.visible {
+  display: block;
+}
+
+.photo-apercu img,
+.photo-apercu video {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.photo-apercu video {
+  background: #000;
+  object-fit: contain;
+}
+
+.media-duree {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.6);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.photo-retirer {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,.6);
+  color: white;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Commentaire */
+
+.commentaire-zone {
+  margin-bottom: 14px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--trait);
+  background: #f7f6f4;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: vertical;
+  outline: none;
+  transition: border-color .15s;
+}
+
+textarea:focus {
+  border-color: var(--rouge);
+  background: white;
+}
+
+.compteur-car {
+  text-align: right;
+  font-size: 12px;
+  color: var(--gris-clair);
+  margin-top: 6px;
 }
 
 
@@ -298,22 +783,25 @@ select {
 
 .validate {
   width: 100%;
-  padding: 17px;
-
+  padding: 18px;
   border: none;
-  border-radius: 11px;
-
-  background: #e1171e;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ef2229 0%, var(--rouge) 100%);
   color: white;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  box-shadow: 0 8px 20px rgba(225,23,30,.30);
+  transition: transform .1s, opacity .15s;
+}
 
-  font-size: 17px;
-  font-weight: bold;
-
-  cursor: pointer;
+.validate:active {
+  transform: scale(.98);
 }
 
 .validate:disabled {
-  opacity: .5;
+  opacity: .55;
+  box-shadow: none;
 }
 
 
@@ -322,20 +810,18 @@ select {
 =========================== */
 
 .correction {
-  margin-top: 15px;
+  margin-top: 14px;
   text-align: center;
 }
 
 .correction button {
   border: 0;
   background: none;
-
-  color: #d71920;
-
+  color: var(--gris);
   text-decoration: underline;
-
-  cursor: pointer;
+  text-underline-offset: 3px;
   font-size: 14px;
+  padding: 6px;
 }
 
 
@@ -350,21 +836,86 @@ select {
 }
 
 .ranking li {
-  display: flex;
-  justify-content: space-between;
-
-  padding: 13px 5px;
-
-  border-bottom: 1px solid #eee;
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  border-radius: 14px;
 }
 
-.ranking li:last-child {
-  border-bottom: none;
+.ranking li + li {
+  margin-top: 2px;
+}
+
+.ranking li.moi {
+  background: var(--rouge-pale);
+}
+
+.ranking li.separateur {
+  display: block;
+  padding: 0;
+  text-align: center;
+  color: var(--gris-clair);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.rang {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f1efec;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gris);
+}
+
+.rang.podium {
+  background: none;
+  font-size: 24px;
+}
+
+.ranking-nom {
+  font-weight: 700;
+  font-size: 15px;
+  min-width: 0;
+}
+
+.ranking-nom .tag-moi {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--rouge);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+.barre {
+  height: 5px;
+  margin-top: 7px;
+  border-radius: 999px;
+  background: #f1efec;
+  overflow: hidden;
+}
+
+.barre span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--rouge);
 }
 
 .score {
-  font-weight: bold;
-  font-size: 19px;
+  font-weight: 900;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
 }
 
 
@@ -379,27 +930,293 @@ select {
 }
 
 .activity li {
-  padding: 14px 3px;
-  border-bottom: 1px solid #eee;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.activity li:first-child {
+  padding-top: 0;
 }
 
 .activity li:last-child {
   border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activity li.vide {
+  display: block;
+  color: var(--gris);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--encre);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.activity-texte {
+  font-size: 15px;
+  line-height: 1.35;
 }
 
 .activity-name {
-  font-weight: bold;
+  font-weight: 800;
 }
 
 .activity-number {
-  color: #df171d;
-  font-weight: bold;
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--rouge-pale);
+  color: var(--rouge);
+  font-weight: 800;
 }
 
 .activity-date {
-  color: #888;
+  color: var(--gris-clair);
   font-size: 12px;
-  margin-top: 4px;
+  margin-top: 3px;
+}
+
+.activity-commentaire {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 4px 16px 16px 16px;
+  background: #f4f2ef;
+  font-size: 15px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.activity-photo {
+  display: block;
+  margin-top: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #eee;
+  width: 100%;
+  max-width: 360px;
+}
+
+.activity-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.activity-video {
+  display: block;
+  margin-top: 10px;
+  width: 100%;
+  max-width: 360px;
+  max-height: 420px;
+  border-radius: 16px;
+  background: #000;
+}
+
+/* Réactions et commentaires sous une activité */
+
+.interactions {
+  margin-top: 10px;
+}
+
+.reacs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.reac {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--trait);
+  background: #f7f6f4;
+  font-size: 15px;
+  line-height: 1.2;
+  transition: transform .1s;
+}
+
+.reac:active,
+.reac-outil:active {
+  transform: scale(.92);
+}
+
+.reac span {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gris);
+}
+
+.reac.moi {
+  border-color: var(--rouge);
+  background: var(--rouge-pale);
+}
+
+.reac.moi span {
+  color: var(--rouge);
+}
+
+.reac-outil {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(0,0,0,.16);
+  background: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gris);
+  line-height: 1.2;
+}
+
+.reac-outil.actif {
+  border-style: solid;
+  border-color: var(--rouge);
+  color: var(--rouge);
+}
+
+.emoji-choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--trait);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  animation: apparaitre .15s ease-out;
+}
+
+.emoji-choix button {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.emoji-choix button.moi {
+  background: var(--rouge-pale);
+}
+
+.comms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.comm {
+  padding: 8px 12px;
+  border-radius: 4px 14px 14px 14px;
+  background: #f4f2ef;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.comm b {
+  font-weight: 800;
+}
+
+.comm-temps {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--gris-clair);
+}
+
+.comm-suppr {
+  float: right;
+  margin: -2px -4px 0 6px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--gris-clair);
+}
+
+.comm-form {
+  display: flex;
+  gap: 8px;
+}
+
+.comm-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--trait);
+  background: #f7f6f4;
+  font-size: 16px;
+  outline: none;
+}
+
+.comm-form input:focus {
+  border-color: var(--rouge);
+  background: white;
+}
+
+.comm-form button {
+  flex: none;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--rouge);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.comm-form button:disabled {
+  opacity: .5;
+}
+
+.voir-plus {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1.5px solid var(--trait);
+  border-radius: 14px;
+  background: none;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.voir-plus[hidden] {
+  display: none;
+}
+
+/* Voir moins / Voir plus côte à côte */
+.boutons-activite {
+  display: flex;
+  gap: 10px;
+}
+
+.boutons-activite .voir-plus {
+  flex: 1;
 }
 
 
@@ -408,16 +1225,28 @@ select {
 =========================== */
 
 .total {
-  background: #111;
-  color: white;
   text-align: center;
 }
 
-.total-number {
-  color: #ed171d;
-  font-size: 54px;
+.total-titre {
+  font-size: 12px;
   font-weight: 800;
-  margin: 8px 0;
+  letter-spacing: 1.2px;
+  color: rgba(255,255,255,.6);
+}
+
+.total-number {
+  color: white;
+  font-size: 64px;
+  font-weight: 900;
+  margin: 6px 0 4px;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.total-message {
+  color: rgba(255,255,255,.8);
+  font-size: 15px;
 }
 
 
@@ -426,40 +1255,669 @@ select {
 =========================== */
 
 .countdown {
-  background: #e1171e;
+  background: linear-gradient(160deg, #ef2229 0%, var(--rouge-fonce) 100%);
   color: white;
-
   text-align: center;
-
-  border-radius: 18px;
-
-  padding: 22px 15px;
-  margin-bottom: 18px;
-
-  box-shadow:
-    0 4px 18px rgba(0,0,0,.12);
+  border-radius: var(--rayon);
+  padding: 22px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 28px rgba(225,23,30,.28);
 }
 
 .countdown-title {
-  font-size: 14px;
-  font-weight: bold;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  opacity: .85;
 }
 
 .countdown-number {
-  font-size: 31px;
-  font-weight: 800;
-  margin: 7px 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 12px;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.cd-bloc {
+  min-width: 64px;
+  padding: 10px 6px 8px;
+  border-radius: 14px;
+  background: rgba(0,0,0,.18);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-bloc small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  opacity: .75;
+  text-transform: uppercase;
 }
 
 .countdown-date {
   font-size: 13px;
+  opacity: .9;
 }
 
 .small {
   text-align: center;
-  color: #777;
+  color: rgba(255,255,255,.6);
   font-size: 12px;
-  padding-bottom: 25px;
+  padding: 10px 0 20px;
+}
+
+
+/* ===========================
+   TOAST
+=========================== */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(100px + env(safe-area-inset-bottom));
+  z-index: 50;
+  max-width: calc(100% - 32px);
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: var(--encre);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.25);
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  transition: transform .3s cubic-bezier(.2,.9,.3,1.2), opacity .2s;
+  pointer-events: none;
+}
+
+.toast.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.toast.erreur {
+  background: var(--rouge);
+}
+
+
+/* ===========================
+   VISIONNEUSE PHOTO
+=========================== */
+
+.visionneuse {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,.92);
+}
+
+.visionneuse.visible {
+  display: flex;
+}
+
+.visionneuse img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 12px;
+}
+
+
+/* ===========================
+   ONGLETS
+=========================== */
+
+.onglet {
+  display: none;
+}
+
+.onglet.actif {
+  display: block;
+  animation: apparaitre .25s ease-out;
+}
+
+@keyframes apparaitre {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: end;
+
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-top: 1px solid var(--trait);
+  box-shadow: 0 -8px 28px rgba(0,0,0,.06);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0 2px;
+  border: none;
+  background: none;
+  color: var(--gris-clair);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: color .15s;
+}
+
+.tab svg {
+  width: 24px;
+  height: 24px;
+  transition: transform .2s;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--rouge);
+}
+
+.tab[aria-selected="true"] svg {
+  transform: translateY(-2px);
+}
+
+/* Bouton central « Ajouter » */
+
+.tab-ajouter .rond {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-top: -30px;
+  border-radius: 50%;
+  border: 4px solid var(--fond);
+  background: linear-gradient(180deg, #ef2229 0%, var(--rouge) 100%);
+  color: white;
+  box-shadow: 0 8px 22px rgba(225,23,30,.40);
+  transition: transform .2s;
+}
+
+.tab-ajouter .rond svg {
+  width: 26px;
+  height: 26px;
+}
+
+.tab-ajouter[aria-selected="true"] .rond {
+  transform: scale(1.06) rotate(90deg);
+}
+
+.tab-ajouter[aria-selected="true"] svg {
+  transform: none;
+}
+
+/* Sur grand écran : barre flottante centrée */
+
+@media (min-width: 700px) {
+  .tabbar {
+    left: 50%;
+    right: auto;
+    bottom: 16px;
+    width: 600px;
+    transform: translateX(-50%);
+    border: 1px solid var(--trait);
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onglet.actif, .tab svg, .tab-ajouter .rond {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Rappel du participant dans « Ajouter » */
+
+.pour-qui {
+  margin: -4px 0 16px;
+  padding: 2px 14px;
+  border-radius: 14px;
+  background: #f7f6f4;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.pour-qui-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.pour-qui-ligne + .pour-qui-ligne {
+  border-top: 1px solid var(--trait);
+}
+
+.pour-qui strong {
+  color: var(--encre);
+}
+
+.pour-qui strong.manquant {
+  color: var(--rouge);
+}
+
+.pour-qui button {
+  border: none;
+  background: none;
+  padding: 4px 0;
+  color: var(--rouge);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* ===========================
+   MES STATISTIQUES
+=========================== */
+
+.stats-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tuile {
+  padding: 14px 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f6f5f3 0%, #efeeeb 100%);
+}
+
+.tuile svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  color: #555;
+}
+
+.tuile-valeur {
+  margin-top: 10px;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -.6px;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tuile-label {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--gris);
+}
+
+.tuile.sans-icone .tuile-valeur {
+  margin-top: 2px;
+}
+
+/* Hall of Fame */
+
+.hof {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hof li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.hof li:first-child {
+  padding-top: 0;
+}
+
+.hof li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.hof li.vide {
+  display: block;
+  color: var(--gris);
+}
+
+.hof-icone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #f1efec;
+  font-size: 27px;
+}
+
+.hof-titre {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.hof-nom {
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.hof-valeur {
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.graphique-titre {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -.2px;
+}
+
+.graphique + .graphique-titre {
+  margin-top: 18px;
+}
+
+.graphique svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.g-grille {
+  stroke: #e7e5e1;
+  stroke-width: 1;
+}
+
+.g-grille.pointille {
+  stroke-dasharray: 6 5;
+}
+
+.g-axe {
+  stroke: #6b6b6b;
+  stroke-width: 1.5;
+}
+
+.g-texte {
+  font-size: 12px;
+  fill: var(--gris);
+}
+
+.g-barre {
+  fill: #ffd0ca;
+}
+
+.g-valeur {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--encre);
+}
+
+.g-ligne {
+  fill: none;
+  stroke: var(--rouge);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.g-point {
+  fill: var(--rouge);
+}
+
+.g-rang {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--encre);
+}
+
+.graphique-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--gris-clair);
+}
+
+
+/* ===========================
+   PARCOURS
+=========================== */
+
+.aide {
+  margin: -8px 0 16px;
+  color: var(--gris);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.parcours-liste {
+  display: grid;
+  gap: 12px;
+}
+
+.parcours-carte {
+  position: relative;
+  padding: 14px;
+  border: 2px solid var(--trait);
+  border-radius: 18px;
+  background: #faf9f7;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+
+.parcours-carte:focus-visible {
+  box-shadow: 0 0 0 3px rgba(225,23,30,.25);
+}
+
+.parcours-carte.choisi {
+  border-color: var(--rouge);
+  background: var(--rouge-pale);
+}
+
+.parcours-haut {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.parcours-trace {
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 20%, #3a3a3a 0%, #141414 75%);
+}
+
+.parcours-trace .trace-fond {
+  fill: none;
+  stroke: rgba(225,23,30,.35);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.parcours-trace .trace {
+  fill: none;
+  stroke: #ff4b51;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.parcours-trace .pt-depart {
+  fill: white;
+  stroke: #141414;
+  stroke-width: 1.5;
+}
+
+.parcours-trace .pt-sommet {
+  fill: #f5c542;
+  stroke: #141414;
+  stroke-width: 1.5;
+}
+
+.parcours-infos {
+  min-width: 0;
+  padding-right: 30px;
+}
+
+.parcours-nom {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -.2px;
+}
+
+.parcours-sous {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.parcours-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.parcours-stats span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid var(--trait);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Case à cocher ronde en haut à droite */
+
+.coche {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,.18);
+  background: white;
+  display: grid;
+  place-items: center;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+
+.parcours-carte.choisi .coche {
+  border-color: var(--rouge);
+  background: var(--rouge);
+  transform: scale(1.08);
+}
+
+.parcours-carte.choisi .coche::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border-right: 2.5px solid white;
+  border-bottom: 2.5px solid white;
+  transform: rotate(45deg);
+}
+
+/* Profil d'altitude */
+
+.parcours-profil {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: 12px;
+}
+
+.profil-aire {
+  fill: rgba(225,23,30,.12);
+}
+
+.profil-ligne {
+  fill: none;
+  stroke: var(--rouge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.profil-legende {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gris-clair);
+}
+
+.profil-attente {
+  margin-top: 12px;
+  padding: 18px 0;
+  border-radius: 12px;
+  background: rgba(225,23,30,.05);
+  text-align: center;
+  font-size: 13px;
+  color: var(--gris-clair);
+}
+
+.parcours-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--trait);
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.parcours-bas b {
+  color: var(--encre);
+}
+
+.parcours-bas a {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--encre);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.activity-parcours {
+  font-weight: 700;
+  color: var(--gris);
 }
 
 
@@ -467,22 +1925,19 @@ select {
    MOBILE
 =========================== */
 
-@media(max-width:500px) {
-
-  .header {
-    min-height: 220px;
-  }
+@media (max-width: 500px) {
 
   .header h1 {
-    font-size: 27px;
+    font-size: 22px;
   }
 
-  .crown {
-    font-size: 43px;
+  .card {
+    padding: 20px 18px;
   }
 
-  .container {
-    padding: 15px;
+  .cd-bloc {
+    min-width: 0;
+    flex: 1;
   }
 
 }
@@ -497,21 +1952,15 @@ select {
 
 <header class="header">
 
-<div class="header-content">
+  <div class="header-content">
 
-<div class="crown">
-👑
-</div>
+    <div class="crown">👑</div>
 
-<h1>
-Le Président du Baou
-</h1>
+    <h1>Le Président du Baou</h1>
 
-<p>
-Challenge Team Trail Loisir
-</p>
+    <p>Challenge Team Trail Loisir</p>
 
-</div>
+  </div>
 
 </header>
 
@@ -519,306 +1968,467 @@ Challenge Team Trail Loisir
 <main class="container">
 
 
-<!-- PARTICIPANT -->
+<!-- ===========================
+     ONGLET 1 : CLASSEMENT
+=========================== -->
+
+<div class="onglet" id="onglet-classement" role="tabpanel">
+
+<section class="king-week" id="roiCarte">
+
+  <div class="king-inner">
+
+    <div class="king-rays"></div>
+
+    <span class="etincelle">✦</span>
+    <span class="etincelle">✦</span>
+    <span class="etincelle">✦</span>
+    <span class="etincelle">✦</span>
+    <span class="etincelle">✦</span>
+
+    <div class="king-crown">👑</div>
+
+    <div class="king-title">ROI DU BAOU · CETTE SEMAINE</div>
+
+    <div class="king-week-name" id="roiSemaine">Calcul...</div>
+
+    <div class="king-score">
+      <span class="king-week-score" id="roiSemaineScore">0</span>
+      <span class="king-week-label">MONTÉES DEPUIS LUNDI</span>
+    </div>
+
+    <div class="king-moi">👊 C'est toi ! Garde ta couronne.</div>
+
+  </div>
+
+</section>
+
 
 <section class="card">
 
-<h2>
-👋 Qui es-tu ?
-</h2>
+  <h2>🏆 Classement général</h2>
 
-<select id="participant">
+  <ul class="ranking" id="classement">
+    <li>Chargement...</li>
+  </ul>
 
-<option value="">
-Chargement des participants...
-</option>
-
-</select>
+  <button class="voir-plus" id="voirClassement" onclick="basculerClassement()" hidden>
+    Voir tout le classement
+  </button>
 
 </section>
 
+</div>
 
 
-<!-- MON CHALLENGE -->
+<!-- ===========================
+     ONGLET 2 : ACTIVITE
+=========================== -->
+
+<div class="onglet" id="onglet-activite" role="tabpanel">
 
 <section class="card">
 
-<h2>
-MON CHALLENGE 👑
-</h2>
+  <h2>⚡ Activité récente</h2>
 
-<div class="stats">
+  <ul class="activity" id="activite">
+    <li class="vide">Chargement...</li>
+  </ul>
 
-<div class="stat">
+  <div class="boutons-activite">
 
-<div
-class="stat-number"
-id="mesMontees">
-0
-</div>
+    <button class="voir-plus" id="voirMoins" onclick="voirMoins()" hidden>
+      Voir moins
+    </button>
 
-<div class="stat-label">
-Mes montées
-</div>
+    <button class="voir-plus" id="voirPlus" onclick="voirPlus()" hidden>
+      Voir plus
+    </button>
 
-</div>
-
-
-<div class="stat">
-
-<div
-class="stat-number"
-id="monClassement">
--
-</div>
-
-<div class="stat-label">
-Classement
-</div>
-
-</div>
-
-
-<div class="stat">
-
-<div
-class="stat-number"
-id="maSemaine">
-0
-</div>
-
-<div class="stat-label">
-Cette semaine
-</div>
-
-</div>
-
-</div>
+  </div>
 
 </section>
 
-
-
-<!-- PROCHAINE CIBLE -->
-
-<section class="card target">
-
-<div class="target-title">
-⚔️ PROCHAINE CIBLE
 </div>
 
-<div
-class="target-name"
-id="targetName">
-Calcul...
-</div>
 
-<div
-class="target-score"
-id="targetScore">
-</div>
+<!-- ===========================
+     ONGLET 3 : AJOUTER
+=========================== -->
 
-<div
-class="target-gap"
-id="targetGap">
-</div>
+<div class="onglet" id="onglet-ajouter" role="tabpanel">
+
+<section class="card saisie">
+
+  <div class="pour-qui">
+
+    <div class="pour-qui-ligne">
+      <span>👤 <strong id="ajoutQui">…</strong></span>
+      <button onclick="allerOnglet('moi')">Changer</button>
+    </div>
+
+    <div class="pour-qui-ligne">
+      <span>📍 <strong id="ajoutParcours">…</strong></span>
+      <button onclick="allerOnglet('parcours')">Changer</button>
+    </div>
+
+  </div>
+
+  <h2>Combien de montées aujourd'hui ?</h2>
+
+  <div class="counter">
+
+    <button onclick="moins()" aria-label="Moins">−</button>
+
+    <div id="nombre">1</div>
+
+    <button onclick="plus()" aria-label="Plus">+</button>
+
+  </div>
+
+
+  <!-- Photo ou vidéo -->
+
+  <div class="photo-zone">
+
+    <span class="champ-label">📸 Photo ou vidéo <span>(facultatif)</span></span>
+
+    <div class="media-choix" id="mediaChoix">
+
+      <label class="media-bouton" for="inputPhoto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        Photo
+      </label>
+
+      <label class="media-bouton" for="inputVideo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="23 7 16 12 23 17 23 7"/>
+          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+        </svg>
+        Vidéo
+      </label>
+
+      <label class="media-bouton" for="inputGalerie">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        Galerie
+      </label>
+
+    </div>
+
+    <div class="media-aide" id="mediaAide">🎥 Vidéo : 30 secondes maximum</div>
+
+    <!-- Photo : appareil photo / Vidéo : caméra / Galerie : photos et vidéos du téléphone -->
+    <input type="file" class="media-input" id="inputPhoto" accept="image/*" capture="environment">
+    <input type="file" class="media-input" id="inputVideo" accept="video/*" capture="environment">
+    <input type="file" class="media-input" id="inputGalerie" accept="image/*,video/*">
+
+    <div class="photo-apercu" id="photoApercu">
+      <img id="photoApercuImg" alt="Aperçu de la photo" hidden>
+      <video id="videoApercu" controls playsinline preload="metadata" hidden></video>
+      <span class="media-duree" id="mediaDuree" hidden></span>
+      <button class="photo-retirer" onclick="retirerMedia()" aria-label="Retirer">×</button>
+    </div>
+
+  </div>
+
+
+  <!-- Commentaire -->
+
+  <div class="commentaire-zone">
+
+    <label class="champ-label" for="commentaire">💬 Commentaire <span>(facultatif)</span></label>
+
+    <textarea
+      id="commentaire"
+      maxlength="280"
+      placeholder="Conditions, ressenti, chrono… raconte ta montée !"></textarea>
+
+    <div class="compteur-car" id="compteurCar">0 / 280</div>
+
+  </div>
+
+
+  <button class="validate" id="boutonValider" onclick="valider()">
+    VALIDER MES MONTÉES
+  </button>
+
+
+  <div class="correction">
+    <button onclick="corriger()">J'ai fait une erreur de saisie</button>
+  </div>
 
 </section>
 
-
-
-<!-- ROI SEMAINE -->
-
-<section class="card king-week">
-
-<h2>
-👑 ROI DU BAOU CETTE SEMAINE
-</h2>
-
-<div
-class="king-week-name"
-id="roiSemaine">
-Calcul...
 </div>
 
-<div
-class="king-week-score"
-id="roiSemaineScore">
-0
-</div>
 
-<div class="king-week-label">
-MONTÉES DEPUIS LUNDI
-</div>
+<!-- ===========================
+     ONGLET 4 : MOI
+=========================== -->
 
-</section>
-
-
-
-<!-- MA SEMAINE -->
+<div class="onglet" id="onglet-moi" role="tabpanel">
 
 <section class="card">
 
-<h2>
-🔥 CETTE SEMAINE
-</h2>
+  <h2>👋 Qui es-tu ?</h2>
 
-<div
-class="week-number"
-id="semaine">
-0
-</div>
-
-<div class="week-label">
-MES MONTÉES DEPUIS LUNDI
-</div>
+  <div class="select-wrap">
+    <select id="participant">
+      <option value="">Chargement des participants...</option>
+    </select>
+  </div>
 
 </section>
 
-
-
-<!-- SAISIE -->
 
 <section class="card">
 
-<h2>
-Combien de montées aujourd'hui ?
-</h2>
+  <h2>📊 Mes statistiques</h2>
 
-<div class="counter">
+  <div class="stats-grille">
 
-<button onclick="moins()">
-−
-</button>
+    <div class="tuile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 9 8l4 7 3-4 5 9z"/></svg>
+      <div class="tuile-valeur" id="mesMontees">–</div>
+      <div class="tuile-label">Montées réalisées</div>
+    </div>
+    <div class="tuile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+      <div class="tuile-valeur" id="monClassement">–</div>
+      <div class="tuile-label">Classement général</div>
+    </div>
+    <div class="tuile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <div class="tuile-valeur" id="statPlaces">–</div>
+      <div class="tuile-label" id="statPlacesLabel">Places gagnées ce mois</div>
+    </div>
+    <div class="tuile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <div class="tuile-valeur" id="statJours">–</div>
+      <div class="tuile-label">Jours d'activité</div>
+    </div>
+    <div class="tuile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="7 14 10 10.5 13 14.5 17 9"/></svg>
+      <div class="tuile-valeur" id="statMoyenne">–</div>
+      <div class="tuile-label">Montées par jour actif</div>
+    </div>
+    <div class="tuile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c3.9 0 7-2.9 7-6.8 0-3.4-2.2-5.4-3.6-8.2-1.3 1.6-2.1 3.1-2.4 4.6-1.1-1-1.9-2.4-2-4.6C8.1 9 5 11.8 5 15.2 5 19.1 8.1 22 12 22z"/></svg>
+      <div class="tuile-valeur" id="statRecord">–</div>
+      <div class="tuile-label">Record sur une journée</div>
+    </div>
+    <div class="tuile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 9 8l4 7 3-4 5 9z"/><path d="M6.8 12.4 9 13.5l2-1.2"/></svg>
+      <div class="tuile-valeur" id="statDplus">–</div>
+      <div class="tuile-label">Dénivelé cumulé estimé</div>
+    </div>
+    <div class="tuile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5c1.7 0 2.6 2 2.6 4.6S8.7 12.5 7 12.5 4.4 10.7 4.4 8.1 5.3 3.5 7 3.5z"/><path d="M5 15h4v1.6a2 2 0 0 1-4 0z"/><path d="M17 7.5c1.7 0 2.6 2 2.6 4.6s-.9 4.4-2.6 4.4-2.6-1.8-2.6-4.4.9-4.6 2.6-4.6z"/><path d="M15 19h4v.6a2 2 0 0 1-4 0z"/></svg>
+      <div class="tuile-valeur" id="statDistance">–</div>
+      <div class="tuile-label">Distance cumulée estimée</div>
+    </div>
 
-<div id="nombre">
-1
-</div>
-
-<button onclick="plus()">
-+
-</button>
-
-</div>
-
-
-<button
-class="validate"
-id="boutonValider"
-onclick="valider()">
-
-VALIDER MES MONTÉES
-
-</button>
-
-
-<div class="correction">
-
-<button onclick="corriger()">
-
-J'ai fait une erreur de saisie
-
-</button>
-
-</div>
+  </div>
 
 </section>
 
-
-
-<!-- CLASSEMENT -->
 
 <section class="card">
 
-<h2>
-🏆 CLASSEMENT GÉNÉRAL
-</h2>
+  <div class="graphique-titre">Mes montées par semaine</div>
 
-<ul
-class="ranking"
-id="classement">
+  <div class="graphique" id="grapheSemaines"></div>
 
-<li>
-Chargement...
-</li>
+  <div class="graphique-titre">Évolution de mon classement</div>
 
-</ul>
+  <div class="graphique" id="grapheClassement"></div>
+
+  <p class="graphique-note">S1 à S4 : les 4 dernières semaines (S4 = cette semaine). Classement à la fin de chaque semaine.</p>
+
+</section>
+
+
+<section class="card dark target">
+
+  <div class="target-title">⚔️ PROCHAINE CIBLE</div>
+
+  <div class="target-name" id="targetName">Calcul...</div>
+
+  <div class="target-score" id="targetScore"></div>
+
+  <div class="target-gap" id="targetGap"></div>
 
 </section>
 
 
 
-<!-- ACTIVITE -->
+<div class="small">Président du Baou • Team Trail Loisir</div>
+
+</div>
+
+
+<!-- ===========================
+     ONGLET 6 : CLUB
+=========================== -->
+
+<div class="onglet" id="onglet-club" role="tabpanel">
 
 <section class="card">
 
-<h2>
-⚡ ACTIVITÉ RÉCENTE
-</h2>
+  <h2>🏆 Le Hall of Fame</h2>
 
-<ul
-class="activity"
-id="activite">
-
-<li>
-Chargement...
-</li>
-
-</ul>
+  <ul class="hof" id="hallOfFame">
+    <li class="vide">Chargement...</li>
+  </ul>
 
 </section>
 
 
+<section class="card dark total">
 
-<!-- TOTAL -->
+  <div class="total-titre">TOTAL DES MONTÉES COLLECTIVES</div>
 
-<section class="card total">
+  <div class="total-number" id="totalClub">0</div>
 
-<div>
-TOTAL DES MONTÉES DU CLUB
-</div>
-
-<div
-class="total-number"
-id="totalClub">
-0
-</div>
-
-<div>
-🔥 Ça commence à chauffer dans le Baou !
-</div>
+  <div class="total-message" id="totalSemaineClub"></div>
 
 </section>
 
 
+<section class="card">
 
-<!-- COUNTDOWN -->
+  <h2>📊 Les stats du club</h2>
+
+  <div class="stats-grille">
+
+    <div class="tuile sans-icone">
+      <div class="tuile-valeur" id="clubInscrits">–</div>
+      <div class="tuile-label">Candidats inscrits</div>
+    </div>
+
+    <div class="tuile sans-icone">
+      <div class="tuile-valeur" id="clubActifs">–</div>
+      <div class="tuile-label">Candidats actifs ce mois</div>
+    </div>
+
+    <div class="tuile sans-icone">
+      <div class="tuile-valeur" id="clubDplus">–</div>
+      <div class="tuile-label">Dénivelé collectif estimé</div>
+    </div>
+
+    <div class="tuile sans-icone">
+      <div class="tuile-valeur" id="clubDistance">–</div>
+      <div class="tuile-label">Distance collective estimée</div>
+    </div>
+
+    <div class="tuile sans-icone">
+      <div class="tuile-valeur" id="clubParJour">–</div>
+      <div class="tuile-label">Montées par jour</div>
+    </div>
+
+    <div class="tuile sans-icone">
+      <div class="tuile-valeur" id="clubRecordJour">–</div>
+      <div class="tuile-label">Record collectif journalier</div>
+    </div>
+
+  </div>
+
+</section>
+
 
 <section class="countdown">
 
-<div class="countdown-title">
-⏱ FIN DU CHALLENGE DANS
-</div>
+  <div class="countdown-title">⏱ FIN DU CHALLENGE DANS</div>
 
-<div
-class="countdown-number"
-id="countdown">
-Calcul...
-</div>
+  <div class="countdown-number" id="countdown">Calcul...</div>
 
-<div class="countdown-date">
-Fin le dimanche 2 mai 2027 à 20h00
-</div>
+  <div class="countdown-date">Fin le dimanche 2 mai 2027 à 20h00</div>
 
 </section>
 
 
-<div class="small">
-Président du Baou • Team Trail Loisir
+<div class="small">Président du Baou • Team Trail Loisir</div>
+
+</div>
+
+
+<!-- ===========================
+     ONGLET 5 : PARCOURS
+=========================== -->
+
+<div class="onglet" id="onglet-parcours" role="tabpanel">
+
+<section class="card">
+
+  <h2>🗺️ Choisis ton parcours</h2>
+
+  <p class="aide">Coche le parcours que tu fais : tes montées seront enregistrées dessus.</p>
+
+  <div class="parcours-liste" id="parcoursListe" role="radiogroup" aria-label="Parcours"></div>
+
+</section>
+
 </div>
 
 
 </main>
+
+
+<!-- ===========================
+     BARRE D'ONGLETS
+=========================== -->
+
+<nav class="tabbar" role="tablist" aria-label="Navigation">
+
+  <button class="tab" role="tab" data-onglet="classement" onclick="allerOnglet('classement')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+    Classement
+  </button>
+
+  <button class="tab" role="tab" data-onglet="activite" onclick="allerOnglet('activite')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    Activité
+  </button>
+
+  <button class="tab tab-ajouter" role="tab" data-onglet="ajouter" onclick="allerOnglet('ajouter')">
+    <span class="rond">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </span>
+    Ajouter
+  </button>
+
+  <button class="tab" role="tab" data-onglet="parcours" onclick="allerOnglet('parcours')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><path d="M8 2v16M16 6v16"/></svg>
+    Parcours
+  </button>
+
+  <button class="tab" role="tab" data-onglet="moi" onclick="allerOnglet('moi')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Moi
+  </button>
+
+  <button class="tab" role="tab" data-onglet="club" onclick="allerOnglet('club')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Club
+  </button>
+
+</nav>
+
+
+<!-- Message temporaire -->
+<div class="toast" id="toast"></div>
+
+<!-- Visionneuse photo -->
+<div class="visionneuse" id="visionneuse" onclick="fermerPhoto()">
+  <img id="visionneuseImg" alt="Photo de la montée">
+</div>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -831,16 +2441,20 @@ Président du Baou • Team Trail Loisir
 =========================== */
 
 const SUPABASE_URL =
-"https://fcizyahrzowsrorxuapv.supabase.co";
+  "https://fcizyahrzowsrorxuapv.supabase.co";
 
 const SUPABASE_KEY =
-"sb_publishable_2K01tIDQQiEgBJR3b3c1nw_NJEtXJ8r";
+  "sb_publishable_2K01tIDQQiEgBJR3b3c1nw_NJEtXJ8r";
 
 const db =
-supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+  supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+/* Dossier de stockage des photos dans Supabase */
+const BUCKET_PHOTOS =
+  "photos-montees";
 
 
 let nombre = 1;
@@ -851,6 +2465,464 @@ let monteesGlobal = [];
 
 let scoresGlobal = [];
 
+/* Réactions (emoji) et commentaires des lecteurs sur les montées */
+let reactionsGlobal = [];
+
+let commentairesGlobal = [];
+
+/* false tant que la base n'a pas les tables reactions / commentaires_montees */
+let interactionsActives = false;
+
+/* Photo ou vidéo choisie par l'utilisateur (avant envoi) :
+   { fichier, video: true/false, duree } */
+let mediaChoisi = null;
+
+/* Limites des vidéos */
+const VIDEO_DUREE_MAX = 30;      /* secondes */
+const VIDEO_TAILLE_MAX_MO = 50;  /* limite d'envoi de Supabase (offre gratuite) */
+
+/* Nombre d'activités affichées (+5 à chaque « Voir plus ») */
+const ACTIVITES_PAR_PAGE = 5;
+
+let nbActivites = ACTIVITES_PAR_PAGE;
+
+/* Classement : les 10 premiers, ou tout le monde après « Voir tout » */
+const TOP_CLASSEMENT = 10;
+
+let classementComplet = false;
+
+
+/* ===========================
+   OUTILS
+=========================== */
+
+function echapper(texte) {
+
+  return String(texte ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+}
+
+
+let toastTimer = null;
+
+function toast(message, erreur = false) {
+
+  const el =
+    document.getElementById("toast");
+
+  el.textContent = message;
+
+  el.classList.toggle("erreur", erreur);
+
+  el.classList.add("visible");
+
+  clearTimeout(toastTimer);
+
+  toastTimer =
+    setTimeout(
+      () => el.classList.remove("visible"),
+      erreur ? 5000 : 3000
+    );
+
+}
+
+
+function ilYa(date) {
+
+  const secondes =
+    Math.floor((Date.now() - date.getTime()) / 1000);
+
+  if (secondes < 60) return "à l'instant";
+
+  const minutes = Math.floor(secondes / 60);
+  if (minutes < 60) return "il y a " + minutes + " min";
+
+  const heures = Math.floor(minutes / 60);
+  if (heures < 24) return "il y a " + heures + " h";
+
+  const jours = Math.floor(heures / 24);
+  if (jours === 1) return "hier";
+  if (jours < 7) return "il y a " + jours + " jours";
+
+  return date.toLocaleDateString(
+    "fr-FR",
+    { day: "numeric", month: "short" }
+  );
+
+}
+
+
+/* ===========================
+   PARCOURS
+=========================== */
+
+/* PARCOURS:DEBUT (généré à partir des fichiers GPX du dossier parcours/) */
+const PARCOURS = [
+  {
+    "id": "boucle-pesseguier",
+    "nom": "PDB SO",
+    "sousTitre": "Variante descente 2026",
+    "gpx": "parcours/pdb-so.gpx",
+    "distanceKm": 8.5,
+    "dplus": 560,
+    "dplusEstime": null,
+    "fichier": "PdB_SO.gpx",
+    "altMax": 892,
+    "sommetNom": null,
+    "trace": "M34.2 83.6 L38.6 83.3 L39.6 82.4 L37.9 80.4 L32.6 77.7 L31.7 76.1 L31.6 73.6 L32.1 72.4 L31.6 71.1 L30.5 71.2 L29.5 72.2 L31.4 66.3 L30.8 60.6 L31.3 58.4 L30.6 52.8 L31.2 52.4 L33.4 53.8 L34.3 51.7 L35.8 52.6 L36.3 51.1 L36.8 51.4 L37.5 50.7 L38.4 48.5 L38.9 49.3 L40.7 46.5 L45.2 36.3 L46.7 34.2 L46.8 25.1 L48.5 23.5 L48.8 21.4 L49.8 20.1 L48.4 14.8 L49.2 13.5 L56.4 8.0 L57.1 9.4 L56.8 10.5 L57.6 10.3 L58.4 11.6 L60.7 11.8 L61.1 12.4 L62.7 17.2 L62.6 22.8 L61.7 25.0 L62.2 26.4 L61.8 28.2 L60.1 29.7 L60.6 30.8 L59.5 33.9 L55.2 39.1 L56.3 41.1 L55.8 42.3 L56.6 43.1 L56.2 44.2 L56.7 46.7 L58.9 51.7 L60.4 53.5 L62.5 54.6 L67.3 55.0 L68.9 54.1 L69.9 52.5 L69.9 53.4 L70.5 52.6 L69.6 54.6 L63.3 62.3 L63.6 64.6 L65.9 67.2 L66.3 68.9 L65.8 69.9 L63.9 72.8 L58.2 76.1 L56.9 78.2 L59.1 78.8 L59.6 79.8 L60.9 79.7 L60.6 80.5 L61.8 79.7 L64.8 83.9 L54.4 89.7 L51.7 89.7 L47.3 92.0 L45.4 91.0 L43.4 88.4 L35.6 85.4 L33.5 85.1 L33.6 84.0 L34.2 83.6",
+    "depart": [
+      34.2,
+      83.6
+    ],
+    "sommet": [
+      57.7,
+      14.1
+    ],
+    "profil": {
+      "ligne": "M0.0 68.8 L3.5 68.4 L7.0 67.2 L10.6 65.2 L14.1 63.3 L17.6 60.9 L21.1 59.5 L24.7 57.1 L28.2 52.5 L31.7 50.5 L35.2 48.4 L38.8 46.7 L42.3 44.4 L45.8 42.9 L49.3 42.5 L52.9 41.5 L56.4 39.5 L59.9 36.5 L63.4 33.3 L67.0 30.2 L70.5 27.2 L74.0 24.5 L77.5 22.9 L81.1 22.1 L84.6 20.8 L88.1 19.4 L91.6 18.2 L95.2 15.8 L98.7 14.2 L102.2 13.5 L105.7 13.4 L109.3 12.2 L112.8 11.9 L116.3 11.7 L119.8 11.0 L123.4 10.6 L126.9 11.0 L130.4 10.3 L133.9 10.0 L137.5 12.3 L141.0 13.8 L144.5 15.6 L148.0 17.7 L151.6 19.4 L155.1 20.7 L158.6 21.9 L162.1 23.1 L165.7 25.8 L169.2 27.7 L172.7 28.4 L176.2 29.3 L179.8 31.5 L183.3 34.0 L186.8 36.2 L190.3 37.1 L193.9 38.1 L197.4 40.1 L200.9 41.9 L204.4 43.7 L208.0 43.9 L211.5 45.4 L215.0 50.9 L218.5 56.1 L222.1 56.8 L225.6 59.4 L229.1 60.4 L232.6 60.8 L236.2 61.4 L239.7 62.0 L243.2 63.2 L246.7 67.4 L250.3 69.1 L253.8 71.3 L257.3 73.6 L260.8 73.8 L264.4 74.4 L267.9 75.0 L271.4 76.0 L274.9 74.9 L278.5 74.4 L282.0 73.2 L285.5 72.0 L289.0 72.0 L292.6 71.0 L296.1 70.6 L299.6 69.0",
+      "aire": "M0.0 68.8 L3.5 68.4 L7.0 67.2 L10.6 65.2 L14.1 63.3 L17.6 60.9 L21.1 59.5 L24.7 57.1 L28.2 52.5 L31.7 50.5 L35.2 48.4 L38.8 46.7 L42.3 44.4 L45.8 42.9 L49.3 42.5 L52.9 41.5 L56.4 39.5 L59.9 36.5 L63.4 33.3 L67.0 30.2 L70.5 27.2 L74.0 24.5 L77.5 22.9 L81.1 22.1 L84.6 20.8 L88.1 19.4 L91.6 18.2 L95.2 15.8 L98.7 14.2 L102.2 13.5 L105.7 13.4 L109.3 12.2 L112.8 11.9 L116.3 11.7 L119.8 11.0 L123.4 10.6 L126.9 11.0 L130.4 10.3 L133.9 10.0 L137.5 12.3 L141.0 13.8 L144.5 15.6 L148.0 17.7 L151.6 19.4 L155.1 20.7 L158.6 21.9 L162.1 23.1 L165.7 25.8 L169.2 27.7 L172.7 28.4 L176.2 29.3 L179.8 31.5 L183.3 34.0 L186.8 36.2 L190.3 37.1 L193.9 38.1 L197.4 40.1 L200.9 41.9 L204.4 43.7 L208.0 43.9 L211.5 45.4 L215.0 50.9 L218.5 56.1 L222.1 56.8 L225.6 59.4 L229.1 60.4 L232.6 60.8 L236.2 61.4 L239.7 62.0 L243.2 63.2 L246.7 67.4 L250.3 69.1 L253.8 71.3 L257.3 73.6 L260.8 73.8 L264.4 74.4 L267.9 75.0 L271.4 76.0 L274.9 74.9 L278.5 74.4 L282.0 73.2 L285.5 72.0 L289.0 72.0 L292.6 71.0 L296.1 70.6 L299.6 69.0 L300 80 L0 80 Z",
+      "min": 367,
+      "max": 892
+    },
+    "echantillons": null
+  },
+  {
+    "id": "pdb-v2",
+    "nom": "PDB V2",
+    "sousTitre": "Le parcours du Président du Baou",
+    "gpx": "parcours/pdb-v2.gpx",
+    "distanceKm": 8.6,
+    "dplus": 500,
+    "dplusEstime": null,
+    "fichier": null,
+    "altMax": 838,
+    "sommetNom": null,
+    "trace": "M51.5 86.8 L50.2 91.5 L49.7 91.3 L49.2 92.0 L48.1 91.3 L47.4 91.5 L47.2 89.5 L45.6 87.1 L46.5 82.6 L49.1 74.7 L48.3 75.7 L48.3 74.5 L49.8 70.4 L49.1 58.5 L49.6 58.2 L51.5 59.5 L52.3 57.6 L53.7 58.4 L54.2 57.0 L54.6 57.3 L55.2 56.7 L56.0 54.7 L56.5 55.5 L57.2 54.4 L61.0 58.7 L61.5 57.6 L61.0 55.9 L61.9 53.3 L61.8 50.6 L62.8 49.2 L62.8 46.3 L61.7 42.7 L59.6 39.6 L57.6 35.0 L57.5 30.9 L53.9 25.8 L52.5 25.0 L52.7 25.8 L51.1 22.4 L48.0 18.9 L48.1 17.8 L44.0 14.7 L44.7 14.4 L43.6 8.2 L41.3 8.9 L38.8 8.0 L39.8 9.5 L38.6 9.7 L38.2 15.7 L37.2 17.5 L39.6 21.0 L39.1 28.6 L40.0 31.0 L39.5 34.6 L41.8 37.6 L42.3 39.3 L45.7 43.2 L45.6 44.7 L46.6 48.1 L46.1 49.5 L46.5 53.2 L48.7 57.2 L49.6 61.9 L49.3 65.4 L49.8 70.4 L48.2 75.6 L49.0 74.7 L50.1 74.7 L50.1 79.0 L50.8 80.3 L55.5 82.8 L57.0 84.6 L56.1 85.4 L51.8 85.3 L51.6 86.4 L52.1 85.7",
+    "depart": [
+      51.5,
+      86.8
+    ],
+    "sommet": [
+      61.9,
+      53.3
+    ],
+    "profil": {
+      "ligne": "M0.0 75.7 L3.5 75.4 L7.0 73.7 L10.5 71.8 L14.0 70.0 L17.5 65.2 L21.0 62.7 L24.5 61.1 L28.0 58.8 L31.5 56.7 L35.1 54.7 L38.6 51.6 L42.1 49.3 L45.6 47.3 L49.1 45.3 L52.6 43.6 L56.1 41.8 L59.6 40.5 L63.1 38.0 L66.6 34.4 L70.1 30.9 L73.6 25.4 L77.1 22.2 L80.6 17.8 L84.1 14.7 L87.6 11.7 L91.1 10.6 L94.6 10.0 L98.2 10.2 L101.7 11.0 L105.2 11.8 L108.7 12.7 L112.2 13.8 L115.7 14.8 L119.2 16.0 L122.7 17.8 L126.2 19.7 L129.7 21.1 L133.2 22.8 L136.7 24.2 L140.2 24.6 L143.7 24.1 L147.2 23.2 L150.7 21.1 L154.2 19.7 L157.7 16.9 L161.3 15.1 L164.8 13.9 L168.3 12.8 L171.8 12.2 L175.3 12.1 L178.8 11.8 L182.3 11.5 L185.8 11.1 L189.3 11.0 L192.8 11.1 L196.3 11.4 L199.8 11.9 L203.3 12.6 L206.8 13.8 L210.3 15.4 L213.8 17.0 L217.3 19.3 L220.8 21.3 L224.3 24.2 L227.9 27.1 L231.4 30.2 L234.9 33.1 L238.4 36.6 L241.9 37.9 L245.4 39.5 L248.9 41.0 L252.4 42.3 L255.9 44.2 L259.4 46.3 L262.9 48.0 L266.4 50.0 L269.9 53.1 L273.4 58.0 L276.9 62.0 L280.4 64.5 L283.9 67.6 L287.4 70.0 L291.0 73.1 L294.5 74.6 L298.0 75.6",
+      "aire": "M0.0 75.7 L3.5 75.4 L7.0 73.7 L10.5 71.8 L14.0 70.0 L17.5 65.2 L21.0 62.7 L24.5 61.1 L28.0 58.8 L31.5 56.7 L35.1 54.7 L38.6 51.6 L42.1 49.3 L45.6 47.3 L49.1 45.3 L52.6 43.6 L56.1 41.8 L59.6 40.5 L63.1 38.0 L66.6 34.4 L70.1 30.9 L73.6 25.4 L77.1 22.2 L80.6 17.8 L84.1 14.7 L87.6 11.7 L91.1 10.6 L94.6 10.0 L98.2 10.2 L101.7 11.0 L105.2 11.8 L108.7 12.7 L112.2 13.8 L115.7 14.8 L119.2 16.0 L122.7 17.8 L126.2 19.7 L129.7 21.1 L133.2 22.8 L136.7 24.2 L140.2 24.6 L143.7 24.1 L147.2 23.2 L150.7 21.1 L154.2 19.7 L157.7 16.9 L161.3 15.1 L164.8 13.9 L168.3 12.8 L171.8 12.2 L175.3 12.1 L178.8 11.8 L182.3 11.5 L185.8 11.1 L189.3 11.0 L192.8 11.1 L196.3 11.4 L199.8 11.9 L203.3 12.6 L206.8 13.8 L210.3 15.4 L213.8 17.0 L217.3 19.3 L220.8 21.3 L224.3 24.2 L227.9 27.1 L231.4 30.2 L234.9 33.1 L238.4 36.6 L241.9 37.9 L245.4 39.5 L248.9 41.0 L252.4 42.3 L255.9 44.2 L259.4 46.3 L262.9 48.0 L266.4 50.0 L269.9 53.1 L273.4 58.0 L276.9 62.0 L280.4 64.5 L283.9 67.6 L287.4 70.0 L291.0 73.1 L294.5 74.6 L298.0 75.6 L300 80 L0 80 Z",
+      "min": 424,
+      "max": 838
+    },
+    "echantillons": null
+  }
+];
+/* PARCOURS:FIN */
+
+
+function trouverParcours(id) {
+
+  return PARCOURS.find(p => p.id === id) || null;
+
+}
+
+
+/* Parcours coché, mémorisé sur le téléphone */
+
+let parcoursChoisi = null;
+
+try {
+  parcoursChoisi = localStorage.getItem("parcoursBaou");
+} catch (e) {}
+
+if (!trouverParcours(parcoursChoisi)) {
+  parcoursChoisi = null;
+}
+
+
+function choisirParcours(id) {
+
+  parcoursChoisi = id;
+
+  try {
+    localStorage.setItem("parcoursBaou", id);
+  } catch (e) {}
+
+  afficherParcours();
+
+  afficherChoixAjout();
+
+  toast("📍 Parcours choisi : " + trouverParcours(id).nom);
+
+}
+
+
+/* Rappel du parcours dans l'onglet « Ajouter » */
+
+function afficherChoixAjout() {
+
+  const el =
+    document.getElementById("ajoutParcours");
+
+  const parcours =
+    trouverParcours(parcoursChoisi);
+
+  el.textContent =
+    parcours ? parcours.nom : "Parcours à cocher";
+
+  el.classList.toggle("manquant", !parcours);
+
+}
+
+
+/* Profil d'un parcours dont le GPX n'a pas d'altitudes :
+   on demande l'altitude de ses 100 points à Open-Meteo (modèle de terrain), une seule fois */
+
+const profilsEnCours = {};
+
+function dessinerProfil(p, alt) {
+  const lo = Math.min(...alt), hi = Math.max(...alt);
+  const pts = alt.map((e, i) => [i / (alt.length - 1) * 300, 76 - (e - lo) / ((hi - lo) || 1) * 66]);
+  const chemin = "M" + pts.map(([x, y]) => x.toFixed(1) + " " + y.toFixed(1)).join(" L");
+  let dplus = 0;
+  for (let i = 1; i < alt.length; i++) dplus += Math.max(0, alt[i] - alt[i - 1]);
+  p.profil = { ligne: chemin, aire: chemin + " L300 80 L0 80 Z", min: Math.round(lo), max: Math.round(hi) };
+  p.dplus = Math.round(dplus / 10) * 10;
+}
+
+async function chargerProfil(p) {
+  const cle = "profilBaou-" + p.id + "-v1";
+  try {
+    const memo = JSON.parse(localStorage.getItem(cle) || "null");
+    if (Array.isArray(memo) && memo.length === p.echantillons.length) {
+      dessinerProfil(p, memo);
+      afficherParcours();
+      return;
+    }
+  } catch (e) {}
+  profilsEnCours[p.id] = "chargement";
+  try {
+    const r = await fetch("https://api.open-meteo.com/v1/elevation?latitude=" +
+      p.echantillons.map(x => x[0]).join(",") + "&longitude=" + p.echantillons.map(x => x[1]).join(","));
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const alt = (await r.json()).elevation;
+    if (!Array.isArray(alt) || alt.length !== p.echantillons.length || alt.some(x => typeof x !== "number")) throw new Error("données incomplètes");
+    try { localStorage.setItem(cle, JSON.stringify(alt)); } catch (e) {}
+    dessinerProfil(p, alt);
+  } catch (e) {
+    console.warn("Profil indisponible", e);
+    profilsEnCours[p.id] = "erreur";
+  }
+  afficherParcours();
+}
+
+
+/* Bouton GPX : sur les téléphones qui le permettent (iPhone notamment), on ouvre le menu
+   de partage avec le fichier, pour l'ouvrir directement dans Garmin Connect (ou l'enregistrer).
+   Sinon, téléchargement normal : la notification propose « Ouvrir ». */
+
+function gpxClic(evenement, lien) {
+
+  evenement.stopPropagation();
+
+  /* Appli Android « Président du Baou » : elle enregistre le GPX puis propose « Ouvrir avec… » */
+  if (window.Android && window.Android.telecharger) {
+    evenement.preventDefault();
+    window.Android.telecharger(lien.href, lien.getAttribute("download") || "parcours.gpx");
+    return false;
+  }
+
+  /* Appli de test ou partage de fichiers impossible : téléchargement classique */
+  if (window.Android || !navigator.canShare || lien.dataset.direct) return true;
+
+  evenement.preventDefault();
+
+  partagerGpx(lien);
+
+  return false;
+
+}
+
+
+async function partagerGpx(lien) {
+
+  const nom = lien.getAttribute("download") || "parcours.gpx";
+
+  try {
+
+    const contenu = await (await fetch(lien.href)).blob();
+
+    const fichier = new File([contenu], nom, { type: "application/gpx+xml" });
+
+    if (navigator.canShare({ files: [fichier] })) {
+      await navigator.share({ files: [fichier], title: nom.replace(/\.gpx$/i, "") });
+      return;
+    }
+
+  }
+
+  catch (e) {
+
+    if (e.name === "AbortError") return; /* partage annulé par l'utilisateur */
+
+    console.warn("Partage du GPX impossible", e);
+
+  }
+
+  /* Repli : téléchargement normal */
+  lien.dataset.direct = "1";
+  lien.click();
+  delete lien.dataset.direct;
+
+}
+
+
+function afficherParcours() {
+
+  const participantId =
+    Number(document.getElementById("participant").value);
+
+  const somme =
+    lignes => Math.max(0, lignes.reduce((s, m) => s + Number(m.nombre || 0), 0));
+
+  const virgule =
+    n => String(n).replace(".", ",");
+
+
+  document.getElementById("parcoursListe").innerHTML =
+    PARCOURS.map(
+      p => {
+
+        const choisi =
+          p.id === parcoursChoisi;
+
+        const ici =
+          monteesGlobal.filter(m => m.parcours === p.id);
+
+        const club =
+          somme(ici);
+
+        const moi =
+          somme(ici.filter(m => Number(m.participant_id) === participantId));
+
+        const stats =
+          [
+            "📏 " + virgule(p.distanceKm) + " km",
+            p.dplus ? "↗ " + p.dplus + " m D+" : p.dplusEstime ? "↗ ≈ " + p.dplusEstime + " m D+" : null,
+            p.altMax ? "⛰️ " + p.altMax + " m" + (p.sommetNom ? " · " + p.sommetNom : "") : null
+          ]
+          .filter(Boolean)
+          .map(t => `<span>${echapper(t)}</span>`)
+          .join("");
+
+        const sommet =
+          p.sommet
+            ? `<circle cx="${p.sommet[0]}" cy="${p.sommet[1]}" r="4" class="pt-sommet"/>`
+            : "";
+
+        const profil =
+          p.profil
+            ? `<svg class="parcours-profil" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
+                 <path d="${p.profil.aire}" class="profil-aire"/>
+                 <path d="${p.profil.ligne}" class="profil-ligne" vector-effect="non-scaling-stroke"/>
+               </svg>
+               <div class="profil-legende"><span>${p.profil.min} m</span><span>${p.profil.max} m</span></div>`
+            : p.echantillons
+              ? `<div class="profil-attente">${profilsEnCours[p.id] === "erreur" ? "Profil de dénivelé indisponible sans connexion" : "Chargement du profil de dénivelé…"}</div>`
+              : "";
+
+        if (!p.profil && p.echantillons && !profilsEnCours[p.id]) chargerProfil(p);
+
+        return `
+          <div class="parcours-carte ${choisi ? "choisi" : ""}"
+               role="radio" aria-checked="${choisi}" tabindex="0"
+               onclick="choisirParcours('${p.id}')"
+               onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choisirParcours('${p.id}'); }">
+
+            <span class="coche" aria-hidden="true"></span>
+
+            <div class="parcours-haut">
+              <svg class="parcours-trace" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="${p.trace}" class="trace-fond"/>
+                <path d="${p.trace}" class="trace"/>
+                <circle cx="${p.depart[0]}" cy="${p.depart[1]}" r="4" class="pt-depart"/>
+                ${sommet}
+              </svg>
+              <div class="parcours-infos">
+                <div class="parcours-nom">${echapper(p.nom)}</div>
+                <div class="parcours-sous">${echapper(p.sousTitre)}</div>
+                <div class="parcours-stats">${stats}</div>
+              </div>
+            </div>
+
+            ${profil}
+
+            <div class="parcours-bas">
+              <span>Moi : <b>${moi}</b> · Club : <b>${club}</b> montées</span>
+              <a href="${p.gpx}" download="${echapper(p.fichier || p.id + ".gpx")}" onclick="return gpxClic(event, this)">⬇ GPX</a>
+            </div>
+
+          </div>
+        `;
+
+      }
+    ).join("");
+
+}
+
+
+/* ===========================
+   ONGLETS
+=========================== */
+
+const ONGLETS =
+  ["classement", "activite", "ajouter", "parcours", "moi", "club"];
+
+
+function afficherOnglet(nom) {
+
+  if (!ONGLETS.includes(nom)) {
+    nom = "classement";
+  }
+
+  document
+    .querySelectorAll(".onglet")
+    .forEach(o => o.classList.toggle("actif", o.id === "onglet-" + nom));
+
+  document
+    .querySelectorAll(".tab")
+    .forEach(t => t.setAttribute("aria-selected", t.dataset.onglet === nom));
+
+  window.scrollTo(0, 0);
+
+}
+
+
+/* Change d'onglet via l'adresse (#classement…) :
+   le bouton « retour » du téléphone revient à l'onglet précédent */
+
+function allerOnglet(nom) {
+
+  if (location.hash === "#" + nom) {
+    afficherOnglet(nom);
+  }
+  else {
+    location.hash = nom;
+  }
+
+}
+
+
+window.addEventListener(
+  "hashchange",
+  () => afficherOnglet(location.hash.slice(1))
+);
+
+afficherOnglet(location.hash.slice(1));
+
 
 /* ===========================
    PARTICIPANTS
@@ -859,15 +2931,10 @@ let scoresGlobal = [];
 async function chargerParticipants() {
 
   const select =
-    document.getElementById(
-      "participant"
-    );
+    document.getElementById("participant");
 
 
-  const {
-    data,
-    error
-  } =
+  const { data, error } =
     await db
       .from("participants")
       .select("id, prenom, nom")
@@ -890,59 +2957,38 @@ async function chargerParticipants() {
     data || [];
 
 
-  select.innerHTML =
-    "";
+  select.innerHTML = "";
 
 
   participantsGlobal.forEach(
     p => {
 
       const option =
-        document.createElement(
-          "option"
-        );
+        document.createElement("option");
 
-
-      option.value =
-        p.id;
-
+      option.value = p.id;
 
       option.textContent =
-        p.prenom +
-        (
-          p.nom
-          ?
-          " " + p.nom
-          :
-          ""
-        );
+        p.prenom + (p.nom ? " " + p.nom : "");
 
-
-      select.appendChild(
-        option
-      );
+      select.appendChild(option);
 
     }
   );
 
 
   const memorise =
-    localStorage.getItem(
-      "participantBaou"
-    );
+    localStorage.getItem("participantBaou");
 
 
   if (
     memorise &&
     participantsGlobal.some(
-      p =>
-        String(p.id) ===
-        String(memorise)
+      p => String(p.id) === String(memorise)
     )
   ) {
 
-    select.value =
-      memorise;
+    select.value = memorise;
 
   }
 
@@ -971,11 +3017,8 @@ async function chargerParticipants() {
 function afficher() {
 
   document
-    .getElementById(
-      "nombre"
-    )
-    .textContent =
-      nombre;
+    .getElementById("nombre")
+    .textContent = nombre;
 
 }
 
@@ -1003,26 +3046,436 @@ function moins() {
 
 
 /* ===========================
+   PHOTO
+=========================== */
+
+function initialiserMedia() {
+
+  ["inputPhoto", "inputVideo", "inputGalerie"].forEach(
+    id => {
+      const input = document.getElementById(id);
+      input.addEventListener("change", () => choisirMedia(input));
+    }
+  );
+
+}
+
+
+function estFichierVideo(fichier) {
+
+  return fichier.type.startsWith("video/")
+    || /\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(fichier.name);
+
+}
+
+
+function estFichierImage(fichier) {
+
+  return fichier.type.startsWith("image/")
+    || /\.(jpe?g|png|heic|heif|webp|gif)$/i.test(fichier.name);
+
+}
+
+
+function formatDuree(secondes) {
+
+  const s = Math.round(secondes);
+
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+
+}
+
+
+/* Durée d'une vidéo en secondes (null si le téléphone ne sait pas la lire) */
+
+function lireDureeVideo(fichier) {
+
+  return new Promise(
+    resolve => {
+
+      const video = document.createElement("video");
+
+      const url = URL.createObjectURL(fichier);
+
+      let fini = false;
+
+      const terminer = duree => {
+        if (fini) return;
+        fini = true;
+        URL.revokeObjectURL(url);
+        video.removeAttribute("src");
+        resolve(duree);
+      };
+
+      video.preload = "metadata";
+      video.muted = true;
+
+      video.onloadedmetadata = () => {
+
+        if (isFinite(video.duration)) {
+          terminer(video.duration);
+          return;
+        }
+
+        /* Certaines vidéos (webm) n'annoncent pas leur durée :
+           on saute à la fin pour la connaître */
+        video.ontimeupdate = () => {
+          video.ontimeupdate = null;
+          terminer(isFinite(video.duration) ? video.duration : null);
+        };
+
+        video.currentTime = 1e101;
+
+      };
+
+      video.onerror = () => terminer(null);
+
+      setTimeout(() => terminer(null), 8000);
+
+      video.src = url;
+
+    }
+  );
+
+}
+
+
+async function choisirMedia(input) {
+
+  const fichier =
+    input.files && input.files[0];
+
+  /* Permet de choisir à nouveau le même fichier */
+  input.value = "";
+
+  if (!fichier) return;
+
+  const video = estFichierVideo(fichier);
+
+  if (!video && !estFichierImage(fichier)) {
+
+    toast("Ce fichier n'est ni une photo ni une vidéo.", true);
+
+    return;
+
+  }
+
+  let duree = null;
+
+  if (video) {
+
+    const mo = fichier.size / (1024 * 1024);
+
+    if (mo > VIDEO_TAILLE_MAX_MO) {
+
+      toast(
+        "Vidéo trop lourde (" + Math.round(mo) + " Mo, maximum " + VIDEO_TAILLE_MAX_MO + " Mo).",
+        true
+      );
+
+      return;
+
+    }
+
+    duree = await lireDureeVideo(fichier);
+
+    if (duree !== null && duree > VIDEO_DUREE_MAX + 0.5) {
+
+      toast(
+        "Vidéo trop longue (" + formatDuree(duree) + ") : " + VIDEO_DUREE_MAX + " secondes maximum.",
+        true
+      );
+
+      return;
+
+    }
+
+  }
+
+  retirerMedia();
+
+  mediaChoisi = { fichier, video, duree };
+
+  const url = URL.createObjectURL(fichier);
+
+  const img = document.getElementById("photoApercuImg");
+
+  const lecteur = document.getElementById("videoApercu");
+
+  const badge = document.getElementById("mediaDuree");
+
+  if (video) {
+
+    lecteur.src = url;
+    lecteur.hidden = false;
+
+    if (duree !== null) {
+      badge.textContent = "🎥 " + formatDuree(duree);
+      badge.hidden = false;
+    }
+
+  }
+
+  else {
+
+    img.src = url;
+    img.hidden = false;
+
+  }
+
+  document.getElementById("photoApercu").classList.add("visible");
+
+  document.getElementById("mediaChoix").hidden = true;
+
+  document.getElementById("mediaAide").hidden = true;
+
+}
+
+
+function retirerMedia() {
+
+  mediaChoisi = null;
+
+  const img = document.getElementById("photoApercuImg");
+
+  const lecteur = document.getElementById("videoApercu");
+
+  if (img.src) {
+    URL.revokeObjectURL(img.src);
+    img.removeAttribute("src");
+  }
+
+  if (lecteur.src) {
+    lecteur.pause();
+    URL.revokeObjectURL(lecteur.src);
+    lecteur.removeAttribute("src");
+    lecteur.load();
+  }
+
+  img.hidden = true;
+
+  lecteur.hidden = true;
+
+  document.getElementById("mediaDuree").hidden = true;
+
+  document.getElementById("photoApercu").classList.remove("visible");
+
+  document.getElementById("mediaChoix").hidden = false;
+
+  document.getElementById("mediaAide").hidden = false;
+
+}
+
+
+/* Réduit la photo (max 1600 px, JPEG) pour un envoi rapide */
+
+async function compresserPhoto(fichier) {
+
+  const TAILLE_MAX = 1600;
+
+  try {
+
+    const image =
+      await createImageBitmap(
+        fichier,
+        { imageOrientation: "from-image" }
+      );
+
+    const ratio =
+      Math.min(
+        1,
+        TAILLE_MAX / Math.max(image.width, image.height)
+      );
+
+    const canvas =
+      document.createElement("canvas");
+
+    canvas.width =
+      Math.round(image.width * ratio);
+
+    canvas.height =
+      Math.round(image.height * ratio);
+
+    canvas
+      .getContext("2d")
+      .drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const blob =
+      await new Promise(
+        resolve => canvas.toBlob(resolve, "image/jpeg", 0.82)
+      );
+
+    if (blob) {
+      return { blob, extension: "jpg", type: "image/jpeg" };
+    }
+
+  }
+
+  catch (e) {
+
+    console.warn("Compression impossible, envoi de l'original", e);
+
+  }
+
+  const extension =
+    (fichier.name.split(".").pop() || "jpg").toLowerCase();
+
+  return {
+    blob: fichier,
+    extension,
+    type: fichier.type || "image/jpeg"
+  };
+
+}
+
+
+/* Extension de fichier d'une vidéo */
+
+function extensionVideo(fichier) {
+
+  const types = {
+    "video/mp4": "mp4",
+    "video/quicktime": "mov",
+    "video/webm": "webm",
+    "video/3gpp": "3gp",
+    "video/x-matroska": "mkv"
+  };
+
+  if (types[fichier.type]) return types[fichier.type];
+
+  const ext = (fichier.name.split(".").pop() || "").toLowerCase();
+
+  return /^(mp4|mov|m4v|webm|3gp|mkv)$/.test(ext) ? ext : "mp4";
+
+}
+
+
+async function envoyerMedia(participantId) {
+
+  let blob, extension, type;
+
+  if (mediaChoisi.video) {
+
+    /* La vidéo est envoyée telle quelle (30 s max, 50 Mo max) */
+    blob = mediaChoisi.fichier;
+    extension = extensionVideo(blob);
+    type = blob.type || "video/mp4";
+
+  }
+
+  else {
+
+    ({ blob, extension, type } =
+      await compresserPhoto(mediaChoisi.fichier));
+
+  }
+
+  const chemin =
+    participantId + "/" +
+    Date.now() + "-" +
+    Math.random().toString(36).slice(2, 8) +
+    "." + extension;
+
+  const { error } =
+    await db
+      .storage
+      .from(BUCKET_PHOTOS)
+      .upload(
+        chemin,
+        blob,
+        { contentType: type, upsert: false }
+      );
+
+  if (error) {
+    throw error;
+  }
+
+  const { data } =
+    db
+      .storage
+      .from(BUCKET_PHOTOS)
+      .getPublicUrl(chemin);
+
+  return data.publicUrl;
+
+}
+
+
+function ouvrirPhoto(url) {
+
+  document.getElementById("visionneuseImg").src = url;
+
+  document.getElementById("visionneuse").classList.add("visible");
+
+}
+
+
+function fermerPhoto() {
+
+  document.getElementById("visionneuse").classList.remove("visible");
+
+}
+
+
+/* ===========================
+   COMMENTAIRE
+=========================== */
+
+function initialiserCommentaire() {
+
+  const zone =
+    document.getElementById("commentaire");
+
+  const compteur =
+    document.getElementById("compteurCar");
+
+  zone.addEventListener(
+    "input",
+    () => {
+      compteur.textContent =
+        zone.value.length + " / 280";
+    }
+  );
+
+}
+
+
+/* ===========================
    DONNEES
 =========================== */
 
 async function chargerDonnees() {
 
-  const {
-    data,
-    error
-  } =
-    await db
-      .from("montees")
-      .select(
-        "id, participant_id, nombre, created_at"
-      )
-      .order(
-        "created_at",
-        {
-          ascending: false
-        }
-      );
+  /* Réactions et commentaires chargés en même temps que les montées */
+  const interactions =
+    chargerInteractions();
+
+  /* Si la base n'a pas encore toutes les colonnes (parcours, photo,
+     commentaire), on réessaie avec moins de colonnes */
+
+  const COLONNES = [
+    "id, participant_id, nombre, created_at, commentaire, photo_url, parcours",
+    "id, participant_id, nombre, created_at, commentaire, photo_url",
+    "id, participant_id, nombre, created_at"
+  ];
+
+  let data = null;
+
+  let error = null;
+
+  for (const colonnes of COLONNES) {
+
+    ({ data, error } =
+      await db
+        .from("montees")
+        .select(colonnes)
+        .order("created_at", { ascending: false }));
+
+    if (!error) break;
+
+    console.warn("Colonnes absentes ?", colonnes, error);
+
+  }
 
 
   if (error) {
@@ -1037,8 +3490,41 @@ async function chargerDonnees() {
   monteesGlobal =
     data || [];
 
+  await interactions;
+
 
   actualiser();
+
+}
+
+
+async function chargerInteractions() {
+
+  const [reactions, commentaires] =
+    await Promise.all([
+      db
+        .from("reactions")
+        .select("id, montee_id, participant_id, emoji, created_at")
+        .order("created_at", { ascending: true }),
+      db
+        .from("commentaires_montees")
+        .select("id, montee_id, participant_id, texte, created_at")
+        .order("created_at", { ascending: true })
+    ]);
+
+  /* Base pas encore à jour : pas de réactions, le reste fonctionne */
+  interactionsActives =
+    !reactions.error && !commentaires.error;
+
+  if (!interactionsActives) {
+    console.warn("Réactions/commentaires indisponibles", reactions.error || commentaires.error);
+  }
+
+  reactionsGlobal =
+    reactions.data || [];
+
+  commentairesGlobal =
+    commentaires.data || [];
 
 }
 
@@ -1049,42 +3535,18 @@ async function chargerDonnees() {
 
 function obtenirLundi() {
 
-  const maintenant =
-    new Date();
+  const maintenant = new Date();
 
+  const lundi = new Date(maintenant);
 
-  const lundi =
-    new Date(
-      maintenant
-    );
-
-
-  const jour =
-    maintenant.getDay();
-
+  const jour = maintenant.getDay();
 
   const difference =
-    jour === 0
-    ?
-    -6
-    :
-    1 - jour;
+    jour === 0 ? -6 : 1 - jour;
 
+  lundi.setDate(maintenant.getDate() + difference);
 
-  lundi.setDate(
-    maintenant.getDate()
-    +
-    difference
-  );
-
-
-  lundi.setHours(
-    0,
-    0,
-    0,
-    0
-  );
-
+  lundi.setHours(0, 0, 0, 0);
 
   return lundi;
 
@@ -1095,243 +3557,183 @@ function obtenirLundi() {
    ACTUALISATION
 =========================== */
 
+function totalPour(participant, depuis = null) {
+
+  const lignes =
+    monteesGlobal
+      .filter(
+        m =>
+          Number(m.participant_id) === Number(participant.id)
+          &&
+          (!depuis || new Date(m.created_at) >= depuis)
+      );
+
+  const total =
+    lignes.reduce(
+      (s, m) => s + Number(m.nombre || 0),
+      0
+    );
+
+  /* Date de la dernière montée ajoutée (les corrections ne comptent pas) */
+
+  const derniere =
+    lignes
+      .filter(m => Number(m.nombre) > 0)
+      .reduce(
+        (max, m) => Math.max(max, new Date(m.created_at).getTime()),
+        0
+      );
+
+  return {
+    id: participant.id,
+    prenom: participant.prenom,
+    nom: participant.nom,
+    total: Math.max(0, total),
+    derniere
+  };
+
+}
+
+
+/* Tri du classement : le plus de montées d'abord.
+   En cas d'égalité, celui qui a ajouté sa montée en dernier passe devant. */
+
+function comparerScores(a, b) {
+
+  return (b.total - a.total) || (b.derniere - a.derniere);
+
+}
+
+
 function actualiser() {
 
-  if (
-    !participantsGlobal.length
-  ) {
+  if (!participantsGlobal.length) {
 
     return;
 
   }
 
 
+  const select =
+    document.getElementById("participant");
+
   const participantId =
-    Number(
-      document
-        .getElementById(
-          "participant"
-        )
-        .value
-    );
+    Number(select.value);
+
+  document.getElementById("ajoutQui").textContent =
+    select.selectedOptions[0]
+      ? select.selectedOptions[0].textContent
+      : "—";
 
 
   /* SCORES GENERAUX */
 
   const scores =
-    participantsGlobal.map(
-      p => {
+    participantsGlobal.map(p => totalPour(p));
 
+  scores.sort(comparerScores);
 
-        const total =
-          monteesGlobal
-
-            .filter(
-              m =>
-                Number(
-                  m.participant_id
-                )
-                ===
-                Number(
-                  p.id
-                )
-            )
-
-            .reduce(
-              (s,m) =>
-                s +
-                Number(
-                  m.nombre || 0
-                ),
-              0
-            );
-
-
-        return {
-
-          id:
-            p.id,
-
-          prenom:
-            p.prenom,
-
-          nom:
-            p.nom,
-
-          total:
-            Math.max(
-              0,
-              total
-            )
-
-        };
-
-      }
-    );
-
-
-  scores.sort(
-    (a,b) =>
-      b.total -
-      a.total
-  );
-
-
-  scoresGlobal =
-    scores;
+  scoresGlobal = scores;
 
 
   /* CLASSEMENT */
 
   const classement =
-    document.getElementById(
-      "classement"
-    );
+    document.getElementById("classement");
 
+  const meilleur =
+    scores.length ? scores[0].total : 0;
 
-  classement.innerHTML =
-    "";
+  const medailles =
+    ["🥇", "🥈", "🥉"];
 
-
-  scores.forEach(
-    (p,index) => {
-
-
-      let medaille =
-        "";
-
-
-      if (index === 0) {
-
-        medaille =
-          "🥇 ";
-
-      }
-
-      else if (index === 1) {
-
-        medaille =
-          "🥈 ";
-
-      }
-
-      else if (index === 2) {
-
-        medaille =
-          "🥉 ";
-
-      }
-
+  const ligneClassement =
+    (p, index) => {
 
       const estMoi =
-        Number(p.id)
-        ===
-        participantId;
+        Number(p.id) === participantId;
 
+      const largeur =
+        meilleur > 0
+          ? Math.round((p.total / meilleur) * 100)
+          : 0;
 
-      classement.innerHTML += `
+      const rang =
+        index < 3
+          ? `<div class="rang podium">${medailles[index]}</div>`
+          : `<div class="rang">${index + 1}</div>`;
 
-      <li
-      style="${
-        estMoi
-        ?
-        'font-weight:bold;background:#fff4f4;'
-        :
-        ''
-      }">
-
-      <span>
-
-      ${medaille}
-
-      ${p.prenom}
-
-      ${
-        p.nom
-        ?
-        " " +
-        p.nom.charAt(0) +
-        "."
-        :
-        ""
-      }
-
-      ${
-        estMoi
-        ?
-        " • Moi"
-        :
-        ""
-      }
-
-      </span>
-
-      <span class="score">
-
-      ${p.total}
-
-      </span>
-
-      </li>
-
+      return `
+        <li class="${estMoi ? "moi" : ""}">
+          ${rang}
+          <div class="ranking-nom">
+            ${echapper(p.prenom)}${p.nom ? " " + echapper(p.nom.charAt(0)) + "." : ""}
+            ${estMoi ? '<span class="tag-moi">Moi</span>' : ""}
+            <div class="barre"><span style="width:${largeur}%"></span></div>
+          </div>
+          <span class="score">${p.total}</span>
+        </li>
       `;
 
-    }
-  );
+    };
+
+  const nbAffiches =
+    classementComplet ? scores.length : TOP_CLASSEMENT;
+
+  let lignes =
+    scores
+      .slice(0, nbAffiches)
+      .map(ligneClassement)
+      .join("");
+
+  /* Si je suis au-delà du top 10, j'ajoute quand même ma ligne */
+
+  const maPosition =
+    scores.findIndex(p => Number(p.id) === participantId);
+
+  if (maPosition >= nbAffiches) {
+
+    lignes +=
+      '<li class="separateur" aria-hidden="true">⋯</li>' +
+      ligneClassement(scores[maPosition], maPosition);
+
+  }
+
+  classement.innerHTML = lignes;
+
+  const boutonClassement =
+    document.getElementById("voirClassement");
+
+  boutonClassement.hidden =
+    scores.length <= TOP_CLASSEMENT;
+
+  boutonClassement.textContent =
+    classementComplet
+      ? "Réduire au top " + TOP_CLASSEMENT
+      : "Voir tout le classement (" + scores.length + ")";
 
 
   /* TOTAL CLUB */
 
   const totalClub =
-    scores.reduce(
-      (s,p) =>
-        s + p.total,
-      0
-    );
+    scores.reduce((s, p) => s + p.total, 0);
 
-
-  document
-    .getElementById(
-      "totalClub"
-    )
-    .textContent =
-      totalClub;
+  document.getElementById("totalClub").textContent =
+    totalClub;
 
 
   /* MON CLASSEMENT */
 
   const position =
-    scores.findIndex(
-      p =>
-        Number(p.id)
-        ===
-        participantId
-    );
-
+    scores.findIndex(p => Number(p.id) === participantId);
 
   const moi =
     scores[position];
 
 
-  if (moi) {
+  /* MES STATISTIQUES (onglet Moi) */
 
-    document
-      .getElementById(
-        "mesMontees"
-      )
-      .textContent =
-        moi.total;
-
-
-    document
-      .getElementById(
-        "monClassement"
-      )
-      .textContent =
-        (position + 1) +
-        "e";
-
-  }
+  afficherStatistiques(participantId, scores);
 
 
   /* SEMAINE */
@@ -1339,107 +3741,21 @@ function actualiser() {
   const lundi =
     obtenirLundi();
 
-
   const scoresSemaine =
-    participantsGlobal.map(
-      p => {
+    participantsGlobal.map(p => totalPour(p, lundi));
 
-
-        const total =
-          monteesGlobal
-
-            .filter(
-              m =>
-                Number(
-                  m.participant_id
-                )
-                ===
-                Number(
-                  p.id
-                )
-
-                &&
-
-                new Date(
-                  m.created_at
-                )
-                >=
-                lundi
-            )
-
-            .reduce(
-              (s,m) =>
-                s +
-                Number(
-                  m.nombre || 0
-                ),
-              0
-            );
-
-
-        return {
-
-          id:
-            p.id,
-
-          prenom:
-            p.prenom,
-
-          nom:
-            p.nom,
-
-          total:
-            Math.max(
-              0,
-              total
-            )
-
-        };
-
-      }
-    );
-
-
-  scoresSemaine.sort(
-    (a,b) =>
-      b.total -
-      a.total
-  );
+  scoresSemaine.sort(comparerScores);
 
 
   /* MA SEMAINE */
 
   const moiSemaine =
-    scoresSemaine.find(
-      p =>
-        Number(p.id)
-        ===
-        participantId
-    );
-
+    scoresSemaine.find(p => Number(p.id) === participantId);
 
   const totalSemaine =
-    moiSemaine
-    ?
-    moiSemaine.total
-    :
-    0;
+    moiSemaine ? moiSemaine.total : 0;
 
 
-  document
-    .getElementById(
-      "maSemaine"
-    )
-    .textContent =
-      totalSemaine;
-
-
-  document
-    .getElementById(
-      "semaine"
-    )
-    .textContent =
-      totalSemaine;
 
 
   /* ROI SEMAINE */
@@ -1447,99 +3763,70 @@ function actualiser() {
   const roi =
     scoresSemaine[0];
 
+  const roiCarte =
+    document.getElementById("roiCarte");
 
-  if (
-    roi &&
-    roi.total > 0
-  ) {
+  roiCarte.classList.toggle(
+    "libre",
+    !(roi && roi.total > 0)
+  );
 
+  roiCarte.classList.toggle(
+    "moi",
+    !!(roi && roi.total > 0 && Number(roi.id) === participantId)
+  );
 
-    document
-      .getElementById(
-        "roiSemaine"
-      )
-      .textContent =
-        roi.prenom +
-        (
-          roi.nom
-          ?
-          " " + roi.nom
-          :
-          ""
-        );
+  if (roi && roi.total > 0) {
 
+    document.getElementById("roiSemaine").textContent =
+      roi.prenom + (roi.nom ? " " + roi.nom : "");
 
-    document
-      .getElementById(
-        "roiSemaineScore"
-      )
-      .textContent =
-        roi.total;
+    document.getElementById("roiSemaineScore").textContent =
+      roi.total;
 
   }
 
   else {
 
+    document.getElementById("roiSemaine").textContent =
+      "Le trône est libre 👀";
 
-    document
-      .getElementById(
-        "roiSemaine"
-      )
-      .textContent =
-        "Le trône est libre 👀";
-
-
-    document
-      .getElementById(
-        "roiSemaineScore"
-      )
-      .textContent =
-        "0";
+    document.getElementById("roiSemaineScore").textContent =
+      "0";
 
   }
+
+
+
+  /* ONGLET CLUB */
+
+  afficherClub(scores, scoresSemaine);
 
 
   /* PROCHAINE CIBLE */
 
   const targetName =
-    document.getElementById(
-      "targetName"
-    );
-
+    document.getElementById("targetName");
 
   const targetScore =
-    document.getElementById(
-      "targetScore"
-    );
-
+    document.getElementById("targetScore");
 
   const targetGap =
-    document.getElementById(
-      "targetGap"
-    );
+    document.getElementById("targetGap");
 
 
-  if (
-    moi &&
-    position === 0
-  ) {
-
+  if (moi && position === 0) {
 
     const poursuivant =
       scores[1];
 
-
     targetName.textContent =
       "👑 TU ES PRÉSIDENT DU BAOU";
 
-
     if (poursuivant) {
 
-
       const avance =
-        moi.total -
-        poursuivant.total;
-
+        moi.total - poursuivant.total;
 
       targetScore.textContent =
         poursuivant.prenom +
@@ -1547,20 +3834,17 @@ function actualiser() {
         poursuivant.total +
         " montée(s)";
 
-
       targetGap.textContent =
-        "🔥 Tu as " +
-        avance +
-        " montée(s) d'avance. Surveille tes arrières !";
+        avance > 0
+          ? "🔥 Tu as " + avance + " montée(s) d'avance. Surveille tes arrières !"
+          : "🔥 Égalité ! Tu passes devant car tu as monté en dernier. Surveille tes arrières !";
 
     }
 
     else {
 
-
       targetScore.textContent =
         "Personne derrière toi";
-
 
       targetGap.textContent =
         "Profite du trône 😎";
@@ -1571,34 +3855,19 @@ function actualiser() {
 
   else if (moi) {
 
-
     const cible =
-      scores[
-        position - 1
-      ];
+      scores[position - 1];
 
-
+    /* À égalité, le dernier à avoir monté passe devant :
+       il suffit donc de rattraper son total (au moins 1 montée) */
     const manque =
-      cible.total -
-      moi.total +
-      1;
-
+      Math.max(1, cible.total - moi.total);
 
     targetName.textContent =
-      cible.prenom +
-      (
-        cible.nom
-        ?
-        " " + cible.nom
-        :
-        ""
-      );
-
+      cible.prenom + (cible.nom ? " " + cible.nom : "");
 
     targetScore.textContent =
-      cible.total +
-      " montée(s)";
-
+      cible.total + " montée(s)";
 
     targetGap.textContent =
       "🔥 Encore " +
@@ -1610,6 +3879,516 @@ function actualiser() {
 
   afficherActivite();
 
+  afficherParcours();
+
+}
+
+
+/* ===========================
+   MES STATISTIQUES
+=========================== */
+
+/* Estimations par montée quand le parcours n'est pas connu (montées anciennes) */
+const MONTEE_DPLUS_DEFAUT = 400;     /* mètres */
+const MONTEE_DISTANCE_DEFAUT = 4;    /* km */
+
+
+function ordinal(n) {
+
+  return n + (n === 1 ? "er" : "e");
+
+}
+
+
+function nombreFr(n, decimales = 0) {
+
+  return n.toLocaleString(
+    "fr-FR",
+    { minimumFractionDigits: decimales, maximumFractionDigits: decimales }
+  );
+
+}
+
+
+/* Dénivelé et distance estimés d'un ensemble de montées,
+   selon le parcours de chaque montée */
+
+function estimerEffort(lignes) {
+
+  let dplus = 0;
+
+  let distance = 0;
+
+  lignes.forEach(
+    m => {
+      const parcours = trouverParcours(m.parcours);
+      const n = Number(m.nombre || 0);
+      dplus += n * (parcours ? (parcours.dplus || parcours.dplusEstime || MONTEE_DPLUS_DEFAUT) : MONTEE_DPLUS_DEFAUT);
+      distance += n * (parcours ? parcours.distanceKm : MONTEE_DISTANCE_DEFAUT);
+    }
+  );
+
+  return {
+    dplus: Math.max(0, Math.round(dplus / 100) * 100),
+    distance: Math.max(0, distance)
+  };
+
+}
+
+
+function formaterKm(distance) {
+
+  return nombreFr(distance, distance < 100 && distance % 1 ? 1 : 0) + " km";
+
+}
+
+
+/* Rang d'un participant en ne comptant que les montées avant une date */
+
+function rangA(participantId, date) {
+
+  const limite = date.getTime();
+
+  const avant =
+    monteesGlobal.filter(m => new Date(m.created_at).getTime() < limite);
+
+  const scores =
+    participantsGlobal.map(
+      p => {
+
+        const lignes =
+          avant.filter(m => Number(m.participant_id) === Number(p.id));
+
+        return {
+          id: p.id,
+          total: Math.max(0, lignes.reduce((s, m) => s + Number(m.nombre || 0), 0)),
+          derniere: lignes
+            .filter(m => Number(m.nombre) > 0)
+            .reduce((max, m) => Math.max(max, new Date(m.created_at).getTime()), 0)
+        };
+
+      }
+    );
+
+  scores.sort(comparerScores);
+
+  const moi =
+    scores.find(p => Number(p.id) === participantId);
+
+  /* Sans montée, on est ex aequo avec tous ceux qui n'en ont pas */
+  if (!moi || moi.total === 0) {
+    return scores.filter(p => p.total > 0).length + 1;
+  }
+
+  return scores.indexOf(moi) + 1;
+
+}
+
+
+function afficherStatistiques(participantId, scores) {
+
+  const ecrire =
+    (id, texte) => { document.getElementById(id).textContent = texte; };
+
+  const position =
+    scores.findIndex(p => Number(p.id) === participantId);
+
+  const moi =
+    scores[position];
+
+  const mes =
+    monteesGlobal.filter(m => Number(m.participant_id) === participantId);
+
+  const total =
+    moi ? moi.total : 0;
+
+
+  /* Montées et classement */
+
+  ecrire("mesMontees", nombreFr(total));
+
+  ecrire("monClassement", moi ? ordinal(position + 1) + " / " + scores.length : "–");
+
+
+  /* Places gagnées depuis le 1er du mois */
+
+  const debutMois = new Date();
+  debutMois.setDate(1);
+  debutMois.setHours(0, 0, 0, 0);
+
+  const gain =
+    moi ? rangA(participantId, debutMois) - (position + 1) : 0;
+
+  ecrire("statPlaces", gain > 0 ? "+" + gain : gain < 0 ? "−" + (-gain) : "=");
+
+  ecrire("statPlacesLabel", gain < 0 ? "Places perdues ce mois" : "Places gagnées ce mois");
+
+
+  /* Jours d'activité, moyenne, record */
+
+  const parJour = {};
+
+  mes.forEach(
+    m => {
+      const d = new Date(m.created_at);
+      const cle = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+      parJour[cle] = (parJour[cle] || 0) + Number(m.nombre || 0);
+    }
+  );
+
+  const jours =
+    Object.values(parJour).filter(n => n > 0);
+
+  ecrire("statJours", jours.length);
+
+  ecrire("statMoyenne", jours.length ? nombreFr(total / jours.length, 2) : "0");
+
+  ecrire("statRecord", jours.length ? Math.max(...jours) : 0);
+
+
+  /* Dénivelé et distance estimés, selon le parcours de chaque montée */
+
+  const { dplus, distance } =
+    estimerEffort(mes);
+
+  ecrire("statDplus", nombreFr(dplus) + " m");
+
+  ecrire("statDistance", formaterKm(distance));
+
+
+  /* Les 4 dernières semaines (lundi → lundi) */
+
+  const lundi =
+    obtenirLundi();
+
+  const maintenant =
+    new Date();
+
+  const semaines =
+    [3, 2, 1, 0].map(
+      k => {
+        const debut = new Date(lundi);
+        debut.setDate(lundi.getDate() - 7 * k);
+        const fin = new Date(debut);
+        fin.setDate(debut.getDate() + 7);
+        return { debut, fin: fin > maintenant ? maintenant : fin };
+      }
+    );
+
+  const montees =
+    semaines.map(
+      s => Math.max(
+        0,
+        mes
+          .filter(m => { const d = new Date(m.created_at); return d >= s.debut && d < s.fin; })
+          .reduce((t, m) => t + Number(m.nombre || 0), 0)
+      )
+    );
+
+  const rangs =
+    semaines.map(s => rangA(participantId, s.fin));
+
+  const etiquettes =
+    semaines.map(
+      (s, i) => ({
+        court: "S" + (i + 1),
+        long: "Semaine du " + s.debut.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })
+      })
+    );
+
+  document.getElementById("grapheSemaines").innerHTML =
+    grapheBarres(montees, etiquettes);
+
+  document.getElementById("grapheClassement").innerHTML =
+    grapheClassement(rangs, etiquettes);
+
+}
+
+
+/* Graduation « ronde » pour l'axe : environ 4 intervalles */
+
+function pasGraduation(max) {
+
+  return [1, 2, 4, 5, 10, 20, 25, 50, 100, 200, 500].find(p => max / p <= 4) || 1000;
+
+}
+
+
+function grapheBarres(valeurs, etiquettes) {
+
+  const L = 320, gauche = 30, haut = 26, bas = 172;
+
+  const pas = pasGraduation(Math.max(4, ...valeurs));
+
+  const sommet = Math.ceil(Math.max(4, ...valeurs) / pas) * pas;
+
+  const y = v => bas - (v / sommet) * (bas - haut);
+
+  const largeurCase = (L - gauche) / valeurs.length;
+
+  const largeurBarre = largeurCase * 0.74;
+
+  let svg = "";
+
+  for (let t = 0; t <= sommet; t += pas) {
+    svg += `<line class="g-grille pointille" x1="${gauche}" x2="${L}" y1="${y(t)}" y2="${y(t)}"/>`;
+    svg += `<text class="g-texte" x="${gauche - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
+  }
+
+  valeurs.forEach(
+    (v, i) => {
+      const x = gauche + i * largeurCase + (largeurCase - largeurBarre) / 2;
+      const h = bas - y(v);
+      if (v > 0) {
+        svg += `<rect class="g-barre" x="${x}" y="${y(v)}" width="${largeurBarre}" height="${h}" rx="8"><title>${etiquettes[i].long} : ${v} montée(s)</title></rect>`;
+      }
+      svg += `<text class="g-valeur" x="${x + largeurBarre / 2}" y="${y(v) - 8}" text-anchor="middle">${v}</text>`;
+      svg += `<text class="g-texte" x="${x + largeurBarre / 2}" y="${bas + 20}" text-anchor="middle">${etiquettes[i].court}</text>`;
+    }
+  );
+
+  svg += `<line class="g-axe" x1="${gauche}" x2="${L}" y1="${bas}" y2="${bas}"/>`;
+
+  const resume =
+    valeurs.map((v, i) => etiquettes[i].court + " : " + v).join(", ");
+
+  return `<svg viewBox="0 0 ${L} ${bas + 30}" role="img" aria-label="Montées par semaine. ${resume}">${svg}</svg>`;
+
+}
+
+
+function grapheClassement(rangs, etiquettes) {
+
+  const L = 320, gauche = 34, haut = 22, bas = 132;
+
+  const fin = Math.max(5, Math.ceil(Math.max(...rangs) / 5) * 5);
+
+  const graduations = [1];
+
+  for (let r = 5; r <= fin; r += 5) graduations.push(r);
+
+  const y = r => haut + ((r - 1) / (fin - 1)) * (bas - haut);
+
+  const x = i => gauche + 22 + i * ((L - gauche - 40) / (rangs.length - 1));
+
+  let svg = "";
+
+  graduations.forEach(
+    r => {
+      svg += `<line class="g-grille" x1="${gauche + 6}" x2="${L}" y1="${y(r)}" y2="${y(r)}"/>`;
+      svg += `<text class="g-texte" x="${gauche - 4}" y="${y(r) + 4}" text-anchor="end">${ordinal(r)}</text>`;
+    }
+  );
+
+  svg += `<polyline class="g-ligne" points="${rangs.map((r, i) => x(i) + "," + y(r)).join(" ")}"/>`;
+
+  rangs.forEach(
+    (r, i) => {
+      svg += `<circle class="g-point" cx="${x(i)}" cy="${y(r)}" r="5.5"><title>${etiquettes[i].long} : ${ordinal(r)}</title></circle>`;
+      svg += `<text class="g-rang" x="${x(i)}" y="${y(r) - 11}" text-anchor="middle">${ordinal(r)}</text>`;
+      svg += `<text class="g-texte" x="${x(i)}" y="${bas + 28}" text-anchor="middle">${etiquettes[i].court}</text>`;
+    }
+  );
+
+  const resume =
+    rangs.map((r, i) => etiquettes[i].court + " : " + ordinal(r)).join(", ");
+
+  return `<svg viewBox="0 0 ${L} ${bas + 38}" role="img" aria-label="Évolution du classement. ${resume}">${svg}</svg>`;
+
+}
+
+
+/* ===========================
+   CLUB : HALL OF FAME ET STATS
+=========================== */
+
+/* Prénom seul, avec l'initiale du nom si deux participants ont le même prénom */
+
+function nomCourt(participant) {
+
+  const homonymes =
+    participantsGlobal.filter(p => p.prenom === participant.prenom).length;
+
+  return participant.prenom +
+    (homonymes > 1 && participant.nom ? " " + participant.nom.charAt(0) + "." : "");
+
+}
+
+
+function cleJour(d) {
+
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+
+}
+
+
+function cleSemaine(d) {
+
+  const lundi = new Date(d);
+  const jour = d.getDay();
+  lundi.setDate(d.getDate() + (jour === 0 ? -6 : 1 - jour));
+  return cleJour(lundi);
+
+}
+
+
+function cleMois(d) {
+
+  return d.getFullYear() + "-" + (d.getMonth() + 1);
+
+}
+
+
+/* Meilleur total d'un participant sur une période (jour, semaine, mois).
+   À égalité, le record reste à celui qui l'a établi en premier. */
+
+function recordIndividuel(cle) {
+
+  const totaux = {};
+
+  [...monteesGlobal]
+    .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+    .forEach(
+      m => {
+        const d = new Date(m.created_at);
+        const k = m.participant_id + "|" + cle(d);
+        const t = totaux[k] || (totaux[k] = { id: m.participant_id, total: 0, atteint: 0 });
+        t.total += Number(m.nombre || 0);
+        if (Number(m.nombre) > 0) t.atteint = d.getTime();
+      }
+    );
+
+  return Object.values(totaux)
+    .filter(t => t.total > 0)
+    .sort((a, b) => (b.total - a.total) || (a.atteint - b.atteint))[0] || null;
+
+}
+
+
+function afficherClub(scores, scoresSemaine) {
+
+  const ecrire =
+    (id, texte) => { document.getElementById(id).textContent = texte; };
+
+  const montees =
+    v => v + " montée" + (v > 1 ? "s" : "");
+
+  const participant =
+    id => participantsGlobal.find(p => Number(p.id) === Number(id));
+
+
+  /* Hall of Fame */
+
+  const lignes = [];
+
+  const ajouter =
+    (icone, titre, qui, valeur) => lignes.push(
+      `<li>
+         <div class="hof-icone" aria-hidden="true">${icone}</div>
+         <div>
+           <div class="hof-titre">${titre}</div>
+           <div class="hof-nom">${qui ? echapper(nomCourt(qui)) : "Personne pour l'instant"}</div>
+         </div>
+         <div class="hof-valeur">${qui ? montees(valeur) : "–"}</div>
+       </li>`
+    );
+
+  const president =
+    scores[0] && scores[0].total > 0 ? scores[0] : null;
+
+  ajouter("👑", "Le président actuel", president && participant(president.id), president && president.total);
+
+  const roi =
+    scoresSemaine[0] && scoresSemaine[0].total > 0 ? scoresSemaine[0] : null;
+
+  ajouter("🔥", "Le roi du Baou de la semaine", roi && participant(roi.id), roi && roi.total);
+
+  [
+    ["⚡", "Record sur une journée", cleJour],
+    ["🏆", "Record sur une semaine", cleSemaine],
+    ["📅", "Record sur un mois", cleMois]
+  ].forEach(
+    ([icone, titre, cle]) => {
+      const record = recordIndividuel(cle);
+      ajouter(icone, titre, record && participant(record.id), record && record.total);
+    }
+  );
+
+  document.getElementById("hallOfFame").innerHTML =
+    lignes.join("");
+
+
+  /* Total collectif et semaine en cours */
+
+  const lundi =
+    obtenirLundi();
+
+  const cetteSemaine =
+    Math.max(
+      0,
+      monteesGlobal
+        .filter(m => new Date(m.created_at) >= lundi)
+        .reduce((t, m) => t + Number(m.nombre || 0), 0)
+    );
+
+  ecrire("totalSemaineClub", "+ " + nombreFr(cetteSemaine) + " cette semaine");
+
+
+  /* Tuiles */
+
+  ecrire("clubInscrits", participantsGlobal.length);
+
+  const debutMois = new Date();
+  debutMois.setDate(1);
+  debutMois.setHours(0, 0, 0, 0);
+
+  const actifs =
+    new Set(
+      monteesGlobal
+        .filter(m => Number(m.nombre) > 0 && new Date(m.created_at) >= debutMois)
+        .map(m => Number(m.participant_id))
+    );
+
+  ecrire("clubActifs", actifs.size);
+
+  const { dplus, distance } =
+    estimerEffort(monteesGlobal);
+
+  ecrire("clubDplus", nombreFr(dplus) + " m");
+
+  ecrire("clubDistance", formaterKm(distance));
+
+  /* Montées par jour depuis la première montée du challenge */
+
+  const total =
+    scores.reduce((t, p) => t + p.total, 0);
+
+  const premiere =
+    monteesGlobal.reduce((min, m) => Math.min(min, new Date(m.created_at).getTime()), Infinity);
+
+  let jours = 0;
+
+  if (isFinite(premiere)) {
+    const debut = new Date(premiere);
+    debut.setHours(0, 0, 0, 0);
+    jours = Math.floor((Date.now() - debut.getTime()) / 86400000) + 1;
+  }
+
+  ecrire("clubParJour", jours ? nombreFr(total / jours, 1) : "0");
+
+  /* Meilleure journée du club */
+
+  const parJour = {};
+
+  monteesGlobal.forEach(
+    m => {
+      const k = cleJour(new Date(m.created_at));
+      parJour[k] = (parJour[k] || 0) + Number(m.nombre || 0);
+    }
+  );
+
+  ecrire("clubRecordJour", Math.max(0, ...Object.values(parJour)));
+
 }
 
 
@@ -1619,35 +4398,38 @@ function actualiser() {
 
 function afficherActivite() {
 
-
   const zone =
-    document.getElementById(
-      "activite"
+    document.getElementById("activite");
+
+  const boutonPlus =
+    document.getElementById("voirPlus");
+
+
+  const toutes =
+    monteesGlobal.filter(
+      m =>
+        Number(m.nombre) > 0
+        &&
+        participantsGlobal.some(
+          p => Number(p.id) === Number(m.participant_id)
+        )
     );
 
-
   const activites =
-    monteesGlobal
-
-      .filter(
-        m =>
-          Number(
-            m.nombre
-          ) > 0
-      )
-
-      .slice(
-        0,
-        5
-      );
+    toutes.slice(0, nbActivites);
 
 
-  if (
-    activites.length === 0
-  ) {
+  boutonPlus.hidden =
+    toutes.length <= nbActivites;
+
+  document.getElementById("voirMoins").hidden =
+    nbActivites <= ACTIVITES_PAR_PAGE;
+
+
+  if (activites.length === 0) {
 
     zone.innerHTML =
-      "<li>Aucune activité pour le moment.</li>";
+      '<li class="vide">Aucune activité pour le moment.</li>';
 
     return;
 
@@ -1655,94 +4437,380 @@ function afficherActivite() {
 
 
   zone.innerHTML =
-    "";
+    activites.map(
+      m => {
 
+        const participant =
+          participantsGlobal.find(
+            p => Number(p.id) === Number(m.participant_id)
+          );
 
-  activites.forEach(
-    m => {
+        const date =
+          new Date(m.created_at);
 
+        const dateComplete =
+          date.toLocaleString(
+            "fr-FR",
+            {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              hour: "2-digit",
+              minute: "2-digit"
+            }
+          );
 
-      const participant =
-        participantsGlobal.find(
-          p =>
-            Number(p.id)
-            ===
-            Number(
-              m.participant_id
-            )
-        );
+        const commentaire =
+          m.commentaire && m.commentaire.trim()
+            ? `<div class="activity-commentaire">${echapper(m.commentaire.trim())}</div>`
+            : "";
 
+        const media =
+          m.photo_url && /^https:\/\//.test(m.photo_url)
+            ? m.photo_url
+            : null;
 
-      if (!participant) {
+        const estVideo =
+          media && (/\.(mp4|mov|m4v|webm|3gp|mkv)([?#]|$)/i.test(media) || /^data:video\//.test(media));
 
-        return;
+        /* « #t=0.1 » : affiche la première image de la vidéo sur iPhone */
+        const srcVideo =
+          media && !media.includes("#") ? media + "#t=0.1" : media;
+
+        const photo =
+          !media
+            ? ""
+            : estVideo
+              ? `<video class="activity-video" src="${echapper(srcVideo)}" controls playsinline preload="metadata"></video>`
+              : `<button class="activity-photo" data-url="${echapper(media)}" onclick="ouvrirPhoto(this.dataset.url)">
+                   <img src="${echapper(media)}" alt="Photo de ${echapper(participant.prenom)}" loading="lazy">
+                 </button>`;
+
+        return `
+          <li>
+            <div class="avatar">${echapper(participant.prenom.charAt(0).toUpperCase())}</div>
+            <div>
+              <div class="activity-texte">
+                <span class="activity-name">${echapper(participant.prenom)}</span>
+                vient d'ajouter
+                <span class="activity-number">+${Number(m.nombre)}</span>
+                montée(s)
+              </div>
+              <div class="activity-date" title="${echapper(dateComplete)}">
+                ${ilYa(date)}${trouverParcours(m.parcours) ? ' · <span class="activity-parcours">📍 ' + echapper(trouverParcours(m.parcours).nom) + "</span>" : ""}
+              </div>
+              ${commentaire}
+              ${photo}
+              ${blocInteractions(m)}
+            </div>
+          </li>
+        `;
 
       }
+    ).join("");
+
+}
 
 
-      const date =
-        new Date(
-          m.created_at
-        );
+function basculerClassement() {
+
+  classementComplet = !classementComplet;
+
+  actualiser();
+
+  if (!classementComplet) {
+
+    document
+      .getElementById("classement")
+      .scrollIntoView({ behavior: "smooth", block: "start" });
+
+  }
+
+}
 
 
-      const texteDate =
-        date.toLocaleString(
-          "fr-FR",
-          {
+/* ===========================
+   REACTIONS ET COMMENTAIRES
+=========================== */
 
-            day:
-              "2-digit",
+const EMOJIS =
+  ["🔥", "💪", "👏", "❤️", "😂", "😮", "👑", "🏔️", "🐓", "🖕"];
 
-            month:
-              "2-digit",
+/* Montées dont la zone de commentaire est ouverte / dont le choix d'emoji est ouvert */
+const commentairesOuverts = new Set();
 
-            hour:
-              "2-digit",
-
-            minute:
-              "2-digit"
-
-          }
-        );
+let emojisOuverts = null;
 
 
-      zone.innerHTML += `
+function monId() {
 
-      <li>
+  return Number(document.getElementById("participant").value);
 
-      <div>
+}
 
-      <span class="activity-name">
 
-      🔥 ${participant.prenom}
+function blocInteractions(m) {
 
-      </span>
+  if (!interactionsActives) return "";
 
-      vient d'ajouter
+  const moi = monId();
 
-      <span class="activity-number">
+  const id = Number(m.id);
 
-      +${m.nombre}
 
-      </span>
+  /* Réactions regroupées par emoji, dans l'ordre de la palette */
 
-      montée(s)
+  const reactions =
+    reactionsGlobal.filter(r => Number(r.montee_id) === id);
 
-      </div>
+  const groupes = {};
 
-      <div class="activity-date">
-
-      ${texteDate}
-
-      </div>
-
-      </li>
-
-      `;
-
-    }
+  reactions.forEach(
+    r => (groupes[r.emoji] = groupes[r.emoji] || []).push(r)
   );
+
+  const ordre =
+    Object.keys(groupes).sort(
+      (a, b) => (EMOJIS.indexOf(a) + 1 || 99) - (EMOJIS.indexOf(b) + 1 || 99)
+    );
+
+  const pastilles =
+    ordre.map(
+      emoji => {
+        const liste = groupes[emoji];
+        const aMoi = liste.some(r => Number(r.participant_id) === moi);
+        const noms = liste
+          .map(r => participantsGlobal.find(p => Number(p.id) === Number(r.participant_id)))
+          .filter(Boolean)
+          .map(nomCourt)
+          .join(", ");
+        return `<button class="reac ${aMoi ? "moi" : ""}" data-montee="${id}" data-emoji="${echapper(emoji)}"
+                  onclick="basculerReaction(this)" title="${echapper(noms)}"
+                  aria-label="${echapper(emoji)} ${liste.length} : ${echapper(noms)}">${echapper(emoji)}<span>${liste.length}</span></button>`;
+      }
+    ).join("");
+
+
+  /* Commentaires */
+
+  const commentaires =
+    commentairesGlobal.filter(c => Number(c.montee_id) === id);
+
+  const ouvert =
+    commentairesOuverts.has(id);
+
+  const listeCommentaires =
+    commentaires.map(
+      c => {
+        const auteur = participantsGlobal.find(p => Number(p.id) === Number(c.participant_id));
+        const mien = Number(c.participant_id) === moi;
+        return `<div class="comm">
+                  ${mien ? `<button class="comm-suppr" data-id="${Number(c.id)}" onclick="supprimerCommentaire(this)" aria-label="Supprimer mon commentaire">×</button>` : ""}
+                  <b>${echapper(auteur ? nomCourt(auteur) : "?")}</b> ${echapper(c.texte)}
+                  <span class="comm-temps">${ilYa(new Date(c.created_at))}</span>
+                </div>`;
+      }
+    ).join("");
+
+  const formulaire =
+    ouvert
+      ? `<form class="comm-form" data-montee="${id}" onsubmit="envoyerCommentaire(event)">
+           <input name="texte" maxlength="280" placeholder="Ton commentaire…" autocomplete="off" enterkeyhint="send">
+           <button type="submit">Envoyer</button>
+         </form>`
+      : "";
+
+  const choixEmojis =
+    emojisOuverts === id
+      ? `<div class="emoji-choix" role="group" aria-label="Choisir une réaction">
+           ${EMOJIS.map(e => {
+             const aMoi = reactions.some(r => r.emoji === e && Number(r.participant_id) === moi);
+             return `<button class="${aMoi ? "moi" : ""}" data-montee="${id}" data-emoji="${e}" onclick="basculerReaction(this)" aria-label="Réagir ${e}">${e}</button>`;
+           }).join("")}
+         </div>`
+      : "";
+
+  return `
+    <div class="interactions">
+      <div class="reacs">
+        ${pastilles}
+        <button class="reac-outil ${emojisOuverts === id ? "actif" : ""}" data-montee="${id}" onclick="ouvrirEmojis(this)" aria-label="Ajouter une réaction">😊 +</button>
+        <button class="reac-outil ${ouvert ? "actif" : ""}" data-montee="${id}" onclick="ouvrirCommentaires(this)" aria-label="Commenter">💬 ${commentaires.length || "Commenter"}</button>
+      </div>
+      ${choixEmojis}
+      ${commentaires.length || ouvert ? `<div class="comms">${listeCommentaires}${formulaire}</div>` : ""}
+    </div>
+  `;
+
+}
+
+
+function ouvrirEmojis(bouton) {
+
+  const id = Number(bouton.dataset.montee);
+
+  emojisOuverts = emojisOuverts === id ? null : id;
+
+  afficherActivite();
+
+}
+
+
+function ouvrirCommentaires(bouton) {
+
+  const id = Number(bouton.dataset.montee);
+
+  if (commentairesOuverts.has(id)) {
+    commentairesOuverts.delete(id);
+  }
+  else {
+    commentairesOuverts.add(id);
+  }
+
+  afficherActivite();
+
+  const champ =
+    document.querySelector(`.comm-form[data-montee="${id}"] input`);
+
+  if (champ) champ.focus();
+
+}
+
+
+async function basculerReaction(bouton) {
+
+  const moi = monId();
+
+  if (!moi) {
+    toast("Choisis d'abord ton nom.", true);
+    allerOnglet("moi");
+    return;
+  }
+
+  const monteeId = Number(bouton.dataset.montee);
+
+  const emoji = bouton.dataset.emoji;
+
+  const existante =
+    reactionsGlobal.find(
+      r => Number(r.montee_id) === monteeId && Number(r.participant_id) === moi && r.emoji === emoji
+    );
+
+  /* On affiche tout de suite, puis on enregistre */
+
+  emojisOuverts = null;
+
+  if (existante) {
+    reactionsGlobal = reactionsGlobal.filter(r => r !== existante);
+  }
+  else {
+    reactionsGlobal.push({ montee_id: monteeId, participant_id: moi, emoji, created_at: new Date().toISOString() });
+  }
+
+  afficherActivite();
+
+  const { error } =
+    existante
+      ? await db.from("reactions").delete()
+          .eq("montee_id", monteeId).eq("participant_id", moi).eq("emoji", emoji)
+      : await db.from("reactions").insert([{ montee_id: monteeId, participant_id: moi, emoji }]);
+
+  if (error) {
+    toast("Réaction non enregistrée : " + error.message, true);
+    await chargerInteractions();
+    afficherActivite();
+  }
+
+}
+
+
+async function envoyerCommentaire(evenement) {
+
+  evenement.preventDefault();
+
+  const formulaire = evenement.target;
+
+  const texte = formulaire.texte.value.trim();
+
+  if (!texte) return;
+
+  const moi = monId();
+
+  if (!moi) {
+    toast("Choisis d'abord ton nom.", true);
+    allerOnglet("moi");
+    return;
+  }
+
+  const bouton = formulaire.querySelector("button");
+
+  bouton.disabled = true;
+
+  const { error } =
+    await db
+      .from("commentaires_montees")
+      .insert([{ montee_id: Number(formulaire.dataset.montee), participant_id: moi, texte }]);
+
+  if (error) {
+    toast("Commentaire non envoyé : " + error.message, true);
+    bouton.disabled = false;
+    return;
+  }
+
+  commentairesOuverts.delete(Number(formulaire.dataset.montee));
+
+  await chargerInteractions();
+
+  afficherActivite();
+
+  toast("💬 Commentaire envoyé");
+
+}
+
+
+async function supprimerCommentaire(bouton) {
+
+  if (!confirm("Supprimer ton commentaire ?")) return;
+
+  const { error } =
+    await db
+      .from("commentaires_montees")
+      .delete()
+      .eq("id", Number(bouton.dataset.id))
+      .eq("participant_id", monId());
+
+  if (error) {
+    toast("Suppression impossible : " + error.message, true);
+    return;
+  }
+
+  await chargerInteractions();
+
+  afficherActivite();
+
+}
+
+
+function voirPlus() {
+
+  nbActivites += ACTIVITES_PAR_PAGE;
+
+  afficherActivite();
+
+}
+
+
+/* Revient aux 5 dernières activités et remonte en haut de la carte */
+
+function voirMoins() {
+
+  nbActivites = ACTIVITES_PAR_PAGE;
+
+  afficherActivite();
+
+  document
+    .getElementById("activite")
+    .scrollIntoView({ behavior: "smooth", block: "start" });
 
 }
 
@@ -1751,24 +4819,40 @@ function afficherActivite() {
    VALIDATION
 =========================== */
 
+function remettreBouton() {
+
+  const bouton =
+    document.getElementById("boutonValider");
+
+  bouton.disabled = false;
+
+  bouton.textContent = "VALIDER MES MONTÉES";
+
+}
+
+
 async function valider() {
 
-
   const participantId =
-    Number(
-      document
-        .getElementById(
-          "participant"
-        )
-        .value
-    );
+    Number(document.getElementById("participant").value);
 
 
   if (!participantId) {
 
-    alert(
-      "Choisis ton nom."
-    );
+    toast("Choisis d'abord ton nom.", true);
+
+    allerOnglet("moi");
+
+    return;
+
+  }
+
+
+  if (!trouverParcours(parcoursChoisi)) {
+
+    toast("Coche d'abord ton parcours.", true);
+
+    allerOnglet("parcours");
 
     return;
 
@@ -1776,91 +4860,136 @@ async function valider() {
 
 
   const bouton =
-    document.getElementById(
-      "boutonValider"
-    );
+    document.getElementById("boutonValider");
+
+  bouton.disabled = true;
 
 
-  bouton.disabled =
-    true;
+  const commentaire =
+    document.getElementById("commentaire").value.trim();
 
 
-  bouton.textContent =
-    "ENREGISTREMENT...";
+  /* 1. Envoi de la photo ou de la vidéo */
+
+  let photoUrl = null;
+
+  if (mediaChoisi) {
+
+    const quoi =
+      mediaChoisi.video ? "la vidéo" : "la photo";
+
+    bouton.textContent =
+      mediaChoisi.video ? "ENVOI DE LA VIDÉO..." : "ENVOI DE LA PHOTO...";
+
+    try {
+
+      photoUrl =
+        await envoyerMedia(participantId);
+
+    }
+
+    catch (e) {
+
+      console.error(e);
+
+      if (
+        !confirm(
+          (mediaChoisi.video ? "La vidéo" : "La photo") + " n'a pas pu être envoyée.\n\n" +
+          "Enregistrer quand même tes montées sans " + quoi + " ?"
+        )
+      ) {
+
+        remettreBouton();
+
+        return;
+
+      }
+
+    }
+
+  }
 
 
-  const {
-    error
-  } =
-    await db
-      .from(
-        "montees"
-      )
-      .insert(
-        [
-          {
+  /* 2. Enregistrement de la montée */
 
-            participant_id:
-              participantId,
+  bouton.textContent = "ENREGISTREMENT...";
 
-            nombre:
-              nombre
+  const ligne = {
+    participant_id: participantId,
+    nombre: nombre
+  };
 
-          }
-        ]
-      );
+  if (commentaire) ligne.commentaire = commentaire;
+
+  if (photoUrl) ligne.photo_url = photoUrl;
+
+  ligne.parcours = parcoursChoisi;
+
+
+  let { error } =
+    await db.from("montees").insert([ligne]);
+
+
+  /* Base pas encore à jour : on enregistre au moins les montées */
+
+  let extrasPerdus = false;
+
+  if (error) {
+
+    console.warn("Enregistrement sans photo/commentaire", error);
+
+    ({ error } =
+      await db
+        .from("montees")
+        .insert([{ participant_id: participantId, nombre: nombre }]));
+
+    extrasPerdus = !error;
+
+  }
 
 
   if (error) {
 
+    toast("Erreur : " + error.message, true);
 
-    alert(
-      "Erreur Supabase : "
-      +
-      error.message
-    );
-
-
-    bouton.disabled =
-      false;
-
-
-    bouton.textContent =
-      "VALIDER MES MONTÉES";
-
+    remettreBouton();
 
     return;
 
   }
 
 
-  const ajoute =
-    nombre;
+  const ajoute = nombre;
 
-
-  nombre =
-    1;
-
+  nombre = 1;
 
   afficher();
 
+  retirerMedia();
 
-  bouton.disabled =
-    false;
+  document.getElementById("commentaire").value = "";
 
+  document.getElementById("compteurCar").textContent = "0 / 280";
 
-  bouton.textContent =
-    "VALIDER MES MONTÉES";
+  remettreBouton();
 
 
   await chargerDonnees();
 
 
-  alert(
-    "🔥 +" +
-    ajoute +
-    " montée(s) enregistrée(s) !"
-  );
+  if (extrasPerdus) {
+
+    toast("Montées enregistrées, mais sans parcours, photo/vidéo ni commentaire.", true);
+
+  }
+
+  else {
+
+    toast("🔥 +" + ajoute + " montée(s) enregistrée(s) !");
+
+  }
+
+  allerOnglet("activite");
 
 }
 
@@ -1871,44 +5000,40 @@ async function valider() {
 
 async function corriger() {
 
-
   const participantId =
-    Number(
-      document
-        .getElementById(
-          "participant"
-        )
-        .value
-    );
+    Number(document.getElementById("participant").value);
 
+  if (!participantId) {
 
-  const retrait =
-    prompt(
-      "Combien de montées veux-tu retirer ?"
-    );
+    toast("Choisis d'abord ton nom.", true);
 
-
-  const valeur =
-    Number(
-      retrait
-    );
-
-
-  if (
-    !valeur ||
-    valeur <= 0
-  ) {
+    allerOnglet("moi");
 
     return;
 
   }
 
 
+  const retrait =
+    prompt("Combien de montées veux-tu retirer ?");
+
+  const valeur =
+    Number(retrait);
+
+  if (!valeur || valeur <= 0) {
+
+    return;
+
+  }
+
+
+  const parcours =
+    trouverParcours(parcoursChoisi);
+
   if (
     !confirm(
-      "Retirer " +
-      valeur +
-      " montée(s) de ton total ?"
+      "Retirer " + valeur + " montée(s) de ton total" +
+      (parcours ? " (parcours " + parcours.nom + ")" : "") + " ?"
     )
   ) {
 
@@ -1917,36 +5042,33 @@ async function corriger() {
   }
 
 
-  const {
-    error
-  } =
+  const correction = {
+    participant_id: participantId,
+    nombre: -valeur
+  };
+
+  if (parcours) correction.parcours = parcours.id;
+
+  let { error } =
     await db
-      .from(
-        "montees"
-      )
-      .insert(
-        [
-          {
+      .from("montees")
+      .insert([correction]);
 
-            participant_id:
-              participantId,
+  /* Base sans la colonne parcours : on corrige quand même le total */
 
-            nombre:
-              -valeur
+  if (error && correction.parcours) {
 
-          }
-        ]
-      );
+    ({ error } =
+      await db
+        .from("montees")
+        .insert([{ participant_id: participantId, nombre: -valeur }]));
+
+  }
 
 
   if (error) {
 
-
-    alert(
-      "Erreur : " +
-      error.message
-    );
-
+    toast("Erreur : " + error.message, true);
 
     return;
 
@@ -1954,6 +5076,8 @@ async function corriger() {
 
 
   await chargerDonnees();
+
+  toast("Correction enregistrée.");
 
 }
 
@@ -1964,34 +5088,20 @@ async function corriger() {
 
 function actualiserCountdown() {
 
+  const zone =
+    document.getElementById("countdown");
 
   const fin =
-    new Date(
-      "2027-05-02T20:00:00+02:00"
-    );
-
-
-  const maintenant =
-    new Date();
-
+    new Date("2027-05-02T20:00:00+02:00");
 
   let difference =
-    fin -
-    maintenant;
+    fin - new Date();
 
 
-  if (
-    difference <= 0
-  ) {
+  if (difference <= 0) {
 
-
-    document
-      .getElementById(
-        "countdown"
-      )
-      .textContent =
-        "🏁 CHALLENGE TERMINÉ";
-
+    zone.textContent =
+      "🏁 CHALLENGE TERMINÉ";
 
     return;
 
@@ -1999,105 +5109,32 @@ function actualiserCountdown() {
 
 
   const jours =
-    Math.floor(
-      difference /
-      (
-        1000 *
-        60 *
-        60 *
-        24
-      )
-    );
+    Math.floor(difference / 86400000);
 
-
-  difference -=
-    jours *
-    1000 *
-    60 *
-    60 *
-    24;
-
+  difference -= jours * 86400000;
 
   const heures =
-    Math.floor(
-      difference /
-      (
-        1000 *
-        60 *
-        60
-      )
-    );
+    Math.floor(difference / 3600000);
 
-
-  difference -=
-    heures *
-    1000 *
-    60 *
-    60;
-
+  difference -= heures * 3600000;
 
   const minutes =
-    Math.floor(
-      difference /
-      (
-        1000 *
-        60
-      )
-    );
-
+    Math.floor(difference / 60000);
 
   const secondes =
-    Math.floor(
-      (
-        difference %
-        (
-          1000 *
-          60
-        )
-      )
-      /
-      1000
-    );
+    Math.floor((difference % 60000) / 1000);
 
 
-  document
-    .getElementById(
-      "countdown"
-    )
-    .textContent =
+  const deux =
+    n => String(n).padStart(2, "0");
 
-      jours +
-      "j " +
 
-      String(
-        heures
-      )
-      .padStart(
-        2,
-        "0"
-      )
-      +
-      "h " +
-
-      String(
-        minutes
-      )
-      .padStart(
-        2,
-        "0"
-      )
-      +
-      "m " +
-
-      String(
-        secondes
-      )
-      .padStart(
-        2,
-        "0"
-      )
-      +
-      "s";
+  zone.innerHTML = `
+    <div class="cd-bloc">${jours}<small>jours</small></div>
+    <div class="cd-bloc">${deux(heures)}<small>h</small></div>
+    <div class="cd-bloc">${deux(minutes)}<small>min</small></div>
+    <div class="cd-bloc">${deux(secondes)}<small>s</small></div>
+  `;
 
 }
 
@@ -2108,25 +5145,34 @@ function actualiserCountdown() {
 
 async function demarrer() {
 
+  initialiserMedia();
 
-  await chargerParticipants();
+  initialiserCommentaire();
 
+  afficherChoixAjout();
 
-  await chargerDonnees();
-
+  afficherParcours();
 
   actualiserCountdown();
 
+  setInterval(actualiserCountdown, 1000);
 
-  setInterval(
-    actualiserCountdown,
-    1000
-  );
+  await chargerParticipants();
+
+  await chargerDonnees();
 
 }
 
 
 demarrer();
+
+
+document.addEventListener(
+  "keydown",
+  e => {
+    if (e.key === "Escape") fermerPhoto();
+  }
+);
 
 
 /* ===========================
@@ -2140,29 +5186,15 @@ if ("serviceWorker" in navigator) {
     () => {
 
       navigator.serviceWorker
-        .register(
-          "./service-worker.js"
-        )
-
+        .register("./service-worker.js")
         .then(
           registration => {
-
-            console.log(
-              "Président du Baou PWA activée 👑",
-              registration
-            );
-
+            console.log("Président du Baou PWA activée 👑", registration);
           }
         )
-
         .catch(
           error => {
-
-            console.error(
-              "Erreur Service Worker :",
-              error
-            );
-
+            console.error("Erreur Service Worker :", error);
           }
         );
 
