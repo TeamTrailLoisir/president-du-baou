@@ -2190,6 +2190,21 @@ textarea:focus {
 
 <section class="card">
 
+  <h2>🔔 Notifications du challenge</h2>
+
+  <p class="aide">Reçois une alerte quand une montée ou un commentaire est publié. L’autorisation se règle sur ton téléphone.</p>
+
+  <button class="validate" id="boutonNotifications" type="button" onclick="gererNotifications()">
+    ACTIVER LES NOTIFICATIONS
+  </button>
+
+  <p class="graphique-note" id="etatNotifications" role="status" aria-live="polite"></p>
+
+</section>
+
+
+<section class="card">
+
   <h2>📊 Mes statistiques</h2>
 
   <div class="stats-grille">
@@ -2445,6 +2460,9 @@ const SUPABASE_URL =
 
 const SUPABASE_KEY =
   "sb_publishable_2K01tIDQQiEgBJR3b3c1nw_NJEtXJ8r";
+
+/* Clé publique VAPID : la clé privée reste exclusivement côté Supabase. */
+const VAPID_PUBLIC_KEY = "BL9HUm3keX9HeFPA5WNvsQel3W_80pzTEiFAzSv6LiJPX5GkQ3iFbcwuHtxcf3but0Y7S0WT8P4m8g6CVEiEFPc";
 
 const db =
   supabase.createClient(
@@ -3526,6 +3544,118 @@ async function chargerInteractions() {
   commentairesGlobal =
     commentaires.data || [];
 
+}
+
+
+/* ===========================
+   NOTIFICATIONS PUSH
+=========================== */
+
+function convertirCleVapid(cle) {
+  const remplissage = "=".repeat((4 - cle.length % 4) % 4);
+  const base64 = (cle + remplissage).replace(/-/g, "+").replace(/_/g, "/");
+  const binaire = atob(base64);
+  return Uint8Array.from(binaire, caractere => caractere.charCodeAt(0));
+}
+
+function identifiantAppareil() {
+  const cle = "pushDeviceTokenBaou";
+  let token = localStorage.getItem(cle);
+  if (!token) {
+    token = Array.from(crypto.getRandomValues(new Uint8Array(32)), octet => octet.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem(cle, token);
+  }
+  return token;
+}
+
+function notificationsDisponibles() {
+  return "Notification" in window && "PushManager" in window && "serviceWorker" in navigator;
+}
+
+async function actualiserEtatNotifications(message = "") {
+  const bouton = document.getElementById("boutonNotifications");
+  const etat = document.getElementById("etatNotifications");
+  if (!bouton || !etat) return;
+  if (!notificationsDisponibles()) {
+    bouton.disabled = true;
+    bouton.textContent = "NOTIFICATIONS NON DISPONIBLES";
+    etat.textContent = "Sur iPhone ou iPad, ajoute l’application à l’écran d’accueil et ouvre-la depuis son icône. Sinon, utilise un navigateur compatible.";
+    return;
+  }
+  if (Notification.permission === "denied") {
+    bouton.textContent = "AUTORISER DANS LES RÉGLAGES DU TÉLÉPHONE";
+    bouton.disabled = true;
+    etat.textContent = "Les notifications sont bloquées. Modifie l’autorisation dans les réglages du navigateur ou du téléphone.";
+    return;
+  }
+  try {
+    const enregistrement = await navigator.serviceWorker.getRegistration();
+    const abonnement = enregistrement && await enregistrement.pushManager.getSubscription();
+    bouton.disabled = false;
+    bouton.textContent = abonnement ? "DÉSACTIVER LES NOTIFICATIONS" : "ACTIVER LES NOTIFICATIONS";
+    etat.textContent = message || (abonnement ? "Les notifications sont activées sur cet appareil." : "Tu recevras les alertes sur cet appareil après autorisation.");
+  } catch (e) {
+    bouton.disabled = false;
+    etat.textContent = message || "Impossible de vérifier l’état des notifications. Réessaie.";
+  }
+}
+
+async function gererNotifications() {
+  const bouton = document.getElementById("boutonNotifications");
+  if (!notificationsDisponibles()) return;
+  bouton.disabled = true;
+  let message = "";
+  try {
+    // Demander l’autorisation directement depuis le clic, notamment sur iOS.
+    if (Notification.permission !== "granted") {
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") throw new Error("Autorisation de notification refusée.");
+    }
+    let timer;
+    const enregistrement = await Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("Application en cours de chargement. Réessaie dans quelques instants.")), 10000);
+      })
+    ]).finally(() => clearTimeout(timer));
+    let abonnement = await enregistrement.pushManager.getSubscription();
+    if (abonnement) {
+      const token = localStorage.getItem("pushDeviceTokenBaou");
+      if (token) {
+        const { error } = await db.rpc("remove_push_subscription", { p_endpoint: abonnement.endpoint, p_device_token: token });
+        if (error) throw error;
+      }
+      await abonnement.unsubscribe();
+      localStorage.removeItem("pushDeviceTokenBaou");
+      toast("Notifications désactivées sur cet appareil.");
+    } else {
+      abonnement = await enregistrement.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: convertirCleVapid(VAPID_PUBLIC_KEY)
+      });
+      try {
+        const json = abonnement.toJSON();
+        const token = identifiantAppareil();
+        const { error } = await db.rpc("save_push_subscription", {
+          p_endpoint: abonnement.endpoint,
+          p_p256dh: json.keys.p256dh,
+          p_auth: json.keys.auth,
+          p_device_token: token
+        });
+        if (error) throw error;
+      } catch (e) {
+        await abonnement.unsubscribe();
+        throw e;
+      }
+      toast("Notifications activées sur cet appareil !");
+    }
+  } catch (e) {
+    console.error("Notifications push :", e);
+    message = e.message || "Impossible d’activer les notifications.";
+    toast(message, true);
+  } finally {
+    await actualiserEtatNotifications(message);
+  }
 }
 
 
@@ -5161,6 +5291,8 @@ async function demarrer() {
 
   await chargerDonnees();
 
+  await actualiserEtatNotifications();
+
 }
 
 
@@ -5190,6 +5322,7 @@ if ("serviceWorker" in navigator) {
         .then(
           registration => {
             console.log("Président du Baou PWA activée 👑", registration);
+            actualiserEtatNotifications();
           }
         )
         .catch(
