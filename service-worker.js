@@ -1,4 +1,4 @@
-const CACHE_NAME = "president-baou-v4";
+const CACHE_NAME = "president-baou-v5";
 
 const FILES_TO_CACHE = [
   "./",
